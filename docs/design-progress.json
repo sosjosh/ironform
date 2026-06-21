@@ -1,7 +1,6 @@
 {
-  "completed": ["minimalism-swiss"],
+  "completed": ["minimalism-swiss", "neumorphism"],
   "remaining": [
-    "neumorphism",
     "glassmorphism",
     "brutalism",
     "claymorphism",

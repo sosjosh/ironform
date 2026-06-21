@@ -7,7 +7,7 @@ _Updated after each completed style by the Orchestrator._
 | Style | Branch | Status | Overall Score | Notes |
 |-------|--------|--------|---------------|-------|
 | Minimalism (Swiss) | design/minimalism-swiss | Complete | 7.9/10 | Excellent type/grid system, cold affect. Strong structural vocabulary to reuse. |
-| Neumorphism | design/neumorphism | Pending | — | |
+| Neumorphism | design/neumorphism | Complete | 7.7/10 | Near-perfect faithfulness, warm tactile character. Contrast failures on secondary text. Best: recessed tabs, active nav pill, dual-shadow depth. |
 | Glassmorphism | design/glassmorphism | Pending | — | |
 | Brutalism | design/brutalism | Pending | — | |
 | Claymorphism | design/claymorphism | Pending | — | |
