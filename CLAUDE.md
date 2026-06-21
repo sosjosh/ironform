@@ -67,3 +67,14 @@ All dates are local-time `"YYYY-MM-DD"` strings (not UTC). The `today()` helper 
 ### Data Export/Import
 
 Export serializes `{ version, exportedAt, workouts, restDays, bodyweight }` as JSON. Import overwrites current state. Users are advised to export before receiving a new version of the file.
+
+## UI/UX Experiments
+
+Each distinct visual style or design experiment lives on its own branch so it can be revisited independently.
+
+**Branch naming:** `ui/<short-description>` — e.g. `ui/glassmorphism-dark-theme`, `ui/high-contrast-minimal`.
+
+**Workflow:**
+1. Branch off `main` before starting any visual experiment.
+2. Commit the finished experiment to that branch with a descriptive message.
+3. `main` stays as the stable baseline — only merge back intentionally.
