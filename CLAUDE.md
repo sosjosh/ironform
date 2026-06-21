@@ -68,13 +68,18 @@ All dates are local-time `"YYYY-MM-DD"` strings (not UTC). The `today()` helper 
 
 Export serializes `{ version, exportedAt, workouts, restDays, bodyweight }` as JSON. Import overwrites current state. Users are advised to export before receiving a new version of the file.
 
-## UI/UX Experiments
+## UI Exploration Framework
 
-Each distinct visual style or design experiment lives on its own branch so it can be revisited independently.
+An 11-style design exploration is in progress. State is tracked in `docs/design-progress.json`.
 
-**Branch naming:** `ui/<short-description>` — e.g. `ui/glassmorphism-dark-theme`, `ui/high-contrast-minimal`.
+**At the start of every session:** Read `docs/design-progress.json`. If `current` is non-null, resume that style. If `remaining` is non-empty, take the first item. Invoke the `orchestrator` agent and continue — do not ask the user what to do next.
 
-**Workflow:**
-1. Branch off `main` before starting any visual experiment.
-2. Commit the finished experiment to that branch with a descriptive message.
-3. `main` stays as the stable baseline — only merge back intentionally.
+**Agents** (in `.claude/agents/`): `orchestrator`, `ui-builder`, `ui-reviewer`, `comparison-analyst`.
+
+**Branch naming:** `design/<style-name>` — e.g. `design/glassmorphism`, `design/brutalism`. Branched from `main`.
+
+**11 styles in order:** minimalism-swiss → neumorphism → glassmorphism → brutalism → claymorphism → aurora-mesh-gradient → retro-futurism-cyberpunk → 3d-hyperrealism → vibrant-block-maximalist → dark-oled-luxury → organic-biomorphic.
+
+After all 11 complete, invoke `comparison-analyst` then implement `design/final-synthesis`.
+
+> Legacy branches prefixed `ui/` (e.g. `ui/glassmorphism-dark-theme`) predate this framework and are separate from the `design/` series.

@@ -1,0 +1,16 @@
+{
+  "completed": ["minimalism-swiss"],
+  "remaining": [
+    "neumorphism",
+    "glassmorphism",
+    "brutalism",
+    "claymorphism",
+    "aurora-mesh-gradient",
+    "retro-futurism-cyberpunk",
+    "3d-hyperrealism",
+    "vibrant-block-maximalist",
+    "dark-oled-luxury",
+    "organic-biomorphic"
+  ],
+  "current": null
+}
