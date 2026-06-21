@@ -1,7 +1,6 @@
 {
-  "completed": ["minimalism-swiss", "neumorphism", "glassmorphism"],
+  "completed": ["minimalism-swiss", "neumorphism", "glassmorphism", "brutalism"],
   "remaining": [
-    "brutalism",
     "claymorphism",
     "aurora-mesh-gradient",
     "retro-futurism-cyberpunk",

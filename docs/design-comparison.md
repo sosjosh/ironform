@@ -9,7 +9,7 @@ _Updated after each completed style by the Orchestrator._
 | Minimalism (Swiss) | design/minimalism-swiss | Complete | 7.9/10 | Excellent type/grid system, cold affect. Strong structural vocabulary to reuse. |
 | Neumorphism | design/neumorphism | Complete | 7.7/10 | Near-perfect faithfulness, warm tactile character. Contrast failures on secondary text. Best: recessed tabs, active nav pill, dual-shadow depth. |
 | Glassmorphism | design/glassmorphism | Complete | 8.1/10 | Current leader. Neon scoreColor + body map glow transform is the standout. GLASS token system reusable. backdrop-filter perf concern. |
-| Brutalism | design/brutalism | Pending | — | |
+| Brutalism | design/brutalism | Complete | 8.3/10 | New overall leader. Perfect accessibility + performance. Button press animation standout. Cold affect — emotional fitness for a fitness tracker is the concern. |
 | Claymorphism | design/claymorphism | Pending | — | |
 | Aurora Mesh Gradient | design/aurora-mesh-gradient | Pending | — | |
 | Retro-Futurism / Cyberpunk | design/retro-futurism-cyberpunk | Pending | — | |
