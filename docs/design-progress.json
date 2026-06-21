@@ -1,7 +1,6 @@
 {
-  "completed": ["minimalism-swiss", "neumorphism"],
+  "completed": ["minimalism-swiss", "neumorphism", "glassmorphism"],
   "remaining": [
-    "glassmorphism",
     "brutalism",
     "claymorphism",
     "aurora-mesh-gradient",
