@@ -4,37 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="IRONFORM" />
-  <meta name="theme-color" content="#0d1117" />
+  <meta name="theme-color" content="#ffffff" />
   <title>IRONFORM</title>
 
-  <!-- PWA manifest inline via link (Safari reads the meta tags above instead) -->
-
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900&display=swap" rel="stylesheet" />
 
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
-    html, body, #root { height: 100%; background: #0d1117; }
-    body { overscroll-behavior: none; }
-    input[type=number]::-webkit-inner-spin-button { opacity: 0.4; }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: #0d1117; }
-    ::-webkit-scrollbar-thumb { background: #1e2535; border-radius: 2px; }
-    select option { background: #141b2d; }
-    button:active { opacity: 0.85; }
-    /* Safe area insets for iPhone notch/home bar */
+    html, body, #root { height: 100%; background: #ffffff; }
+    body { overscroll-behavior: none; color: #111111; }
+    input[type=number]::-webkit-inner-spin-button { opacity: 0.3; }
+    input[type=date]::-webkit-calendar-picker-indicator { opacity: 0.4; }
+    ::-webkit-scrollbar { width: 2px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cccccc; }
+    select option { background: #ffffff; color: #111111; }
+    button:active { opacity: 0.6; }
+    input:focus, select:focus { outline: none; border-bottom-color: #111111 !important; }
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
   </style>
 </head>
 <body>
   <div id="root"></div>
-  <div id="loaderr" style="display:none;position:fixed;inset:0;background:#0d1117;color:#e8eaf6;font-family:sans-serif;padding:40px 24px;font-size:15px;line-height:1.6;">
-    <div style="font-size:22px;font-weight:800;margin-bottom:12px;color:#e67e22;">IRONFORM failed to load</div>
-    <div style="color:#8892a4;margin-bottom:16px;">A required script could not be fetched. This is usually a CDN outage — your data is safe.</div>
-    <div style="color:#8892a4;">Try refreshing, check your connection, or wait a few minutes and try again.</div>
+  <div id="loaderr" style="display:none;position:fixed;inset:0;background:#ffffff;color:#111111;font-family:'DM Sans',sans-serif;padding:40px 24px;font-size:15px;line-height:1.6;">
+    <div style="font-size:22px;font-weight:800;margin-bottom:12px;letter-spacing:0.06em;text-transform:uppercase;">IRONFORM FAILED TO LOAD</div>
+    <div style="color:#666666;margin-bottom:16px;">A required script could not be fetched. This is usually a CDN outage — your data is safe.</div>
+    <div style="color:#666666;">Try refreshing, check your connection, or wait a few minutes and try again.</div>
   </div>
   <script>
     setTimeout(function() {
@@ -44,7 +42,6 @@
     }, 8000);
   </script>
 
-  <!-- React + Babel (no build step needed) -->
   <script src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone@7.23.10/babel.min.js"></script>
@@ -68,7 +65,6 @@
     };
 
     // ─── STRENGTH FORMULA ────────────────────────────────────────────────────
-    // Brzycki: 1RM = w × (36 / (37 - r)), capped at r=36
     function calc1RM(weight, reps) {
       if (!weight || !reps) return 0;
       const r = Math.min(reps, 36);
@@ -76,24 +72,19 @@
     }
 
     // ─── EXERCISE → MUSCLE MAPS ──────────────────────────────────────────────
-    // [muscleId, contributionFactor]  1.0=primary, 0.5=secondary, 0.25=stabiliser
-    // SL_KEY links each exercise to its StrengthLevel standards page for scoring.
     const EXERCISE_MAP = {
-      // ── Chest ──
       "Barbell Bench Press":        { sl:"bench",          muscles:[["chest",1.0],["triceps",0.4],["front_delt",0.3]] },
       "DB Bench Press":             { dumbbell:true, sl:"db_bench",       muscles:[["chest",1.0],["front_delt",0.3]] },
       "Incline DB Press":           { dumbbell:true, sl:"incline_db",     muscles:[["chest",0.85],["front_delt",0.5],["triceps",0.3]] },
       "Incline Machine Press":      { dumbbell:true, sl:"incline_db",     muscles:[["chest",0.85],["front_delt",0.45],["triceps",0.3]] },
       "Pec Fly / Cable Fly":        { dumbbell:true, sl:"db_fly",         muscles:[["chest",1.0]] },
       "Push-up":                    { sl:"bench",          muscles:[["chest",0.85],["triceps",0.4],["front_delt",0.3]] },
-      // ── Shoulders ──
-      "Seated DB Shoulder Press":   { dumbbell:true, sl:"seated_db_ohp",         muscles:[["front_delt",1.0],["side_delt",0.5],["triceps",0.4]] },
+      "Seated DB Shoulder Press":   { dumbbell:true, sl:"seated_db_ohp",  muscles:[["front_delt",1.0],["side_delt",0.5],["triceps",0.4]] },
       "Lateral Raise":              { dumbbell:true, sl:"lateral_raise",  muscles:[["side_delt",1.0]] },
       "Cable Lateral Raise":        { dumbbell:true, sl:"lateral_raise",  muscles:[["side_delt",1.0]] },
       "Rear Delt Fly (DB)":         { dumbbell:true, sl:"rear_delt_fly",  muscles:[["rear_delt",1.0],["upper_back",0.3]] },
       "Rear Delt Fly (Machine)":    { sl:"machine_rear_delt",             muscles:[["rear_delt",1.0],["upper_back",0.3]] },
       "Face Pull":                  { sl:"machine_rear_delt",  muscles:[["rear_delt",1.0],["upper_back",0.4]] },
-      // ── Back ──
       "Lat Pulldown":               { sl:"lat_pulldown",   muscles:[["lats",1.0],["upper_back",0.4],["biceps",0.25]] },
       "Lat Pullover":               { sl:"lat_pulldown",   muscles:[["lats",1.0],["chest",0.3]] },
       "Machine Row":                { sl:"cable_row",      muscles:[["upper_back",1.0],["lats",0.6],["biceps",0.25]] },
@@ -102,7 +93,6 @@
       "Chin-up":                    { sl:"lat_pulldown",   muscles:[["lats",0.85],["biceps",0.5]] },
       "Barbell Row":                { sl:"barbell_row",    muscles:[["upper_back",1.0],["lats",0.6],["rear_delt",0.3],["biceps",0.25]] },
       "Shrug":                      { sl:"barbell_row",    muscles:[["traps",1.0]] },
-      // ── Arms ──
       "Hammer Curl":                { dumbbell:true, sl:"hammer_curl",    muscles:[["biceps",1.0]] },
       "Spider Curl":                { sl:"barbell_curl",   muscles:[["biceps",1.0]] },
       "Preacher Curl":              { sl:"barbell_curl",   muscles:[["biceps",1.0]] },
@@ -113,7 +103,6 @@
       "Dips":                       { sl:"dips",           muscles:[["triceps",1.0],["chest",0.5],["front_delt",0.3]] },
       "Tricep Pushdown":            { sl:"tricep_ext",     muscles:[["triceps",1.0]] },
       "Skull Crusher":              { sl:"tricep_ext",     muscles:[["triceps",1.0]] },
-      // ── Legs ──
       "Squat":                      { sl:"squat",          muscles:[["quads",1.0],["glutes",0.7],["hamstrings",0.4]] },
       "Leg Press":                  { sl:"leg_press",      muscles:[["quads",1.0],["glutes",0.5]] },
       "Romanian Deadlift":          { sl:"rdl",            muscles:[["hamstrings",1.0],["glutes",0.7],["lower_back",0.4]] },
@@ -121,22 +110,20 @@
       "Hamstring Curl":             { sl:"leg_curl",       muscles:[["hamstrings",1.0]] },
       "Hip Thrust":                 { sl:"squat",          muscles:[["glutes",1.0],["hamstrings",0.4]] },
       "Calf Raise":                 { sl:"squat",          muscles:[["calves",1.0]] },
-      // ── Core ──
       "Plank":                      { sl:"deadlift",       muscles:[["abs",1.0],["lower_back",0.4]] },
       "Crunch":                     { sl:"deadlift",       muscles:[["abs",1.0]] },
       "Ab Wheel":                   { sl:"deadlift",       muscles:[["abs",1.0],["lower_back",0.3]] },
-      // Cardio — counts toward streak, no muscle/1RM contribution
-      "Running":                   { cardio:true },
-      "Cycling":                   { cardio:true },
-      "Rowing Machine":            { cardio:true },
-      "Stairmaster":               { cardio:true },
-      "Jump Rope":                 { cardio:true },
-      "Swimming":                  { cardio:true },
-      "HIIT":                      { cardio:true },
-      "Walking":                   { cardio:true },
-      "Elliptical":                { cardio:true },
-      "Other Cardio":              { cardio:true },
-      "Sauna":                     { cardio:true },
+      "Running":   { cardio:true },
+      "Cycling":   { cardio:true },
+      "Rowing Machine": { cardio:true },
+      "Stairmaster": { cardio:true },
+      "Jump Rope": { cardio:true },
+      "Swimming":  { cardio:true },
+      "HIIT":      { cardio:true },
+      "Walking":   { cardio:true },
+      "Elliptical":{ cardio:true },
+      "Other Cardio": { cardio:true },
+      "Sauna":     { cardio:true },
     };
 
     const MUSCLES = [
@@ -154,37 +141,31 @@
     };
 
     // ─── SCORE CALCULATION ───────────────────────────────────────────────────
-    // StrengthLevel.com bodyweight-ratio standards (male).
-    // Format: { sl_key: [beg_ratio, nov_ratio, int_ratio, adv_ratio, eli_ratio] }
-    // Ratios from SL by-bodyweight tables, generalised across the curve.
-    // Multiply by bodyweight to get the lb threshold at any BW.
     const SL_RATIOS = {
-      bench:         [0.50, 0.75, 1.25, 1.75, 2.00], // barbell bench press
-      db_bench:      [0.38, 0.58, 0.88, 1.25, 1.63], // dumbbell bench (per hand ×2)
-      incline_db:    [0.34, 0.52, 0.80, 1.13, 1.47], // incline DB press (per hand ×2)
-      db_fly:        [0.177, 0.304, 0.430, 0.608, 0.823], // dumbbell fly total load (SL per-hand: 14,24,34,48,65)
-      squat:         [0.75, 1.25, 1.50, 2.25, 2.75], // squat
-      deadlift:      [1.00, 1.50, 2.00, 2.75, 3.25], // deadlift
-      rdl:           [0.75, 1.10, 1.50, 2.10, 2.65], // romanian deadlift
-      leg_press:     [1.25, 1.75, 2.50, 3.25, 4.00], // leg press (sled)
-      leg_curl:      [0.38, 0.56, 0.78, 1.06, 1.36], // leg curl
-      barbell_row:   [0.50, 0.75, 1.00, 1.50, 1.75], // bent over row
-      db_row:        [0.532, 0.797, 1.139, 1.544, 2.000], // dumbbell row total load (SL per-hand: 42,63,90,122,158)
-      cable_row:     [0.44, 0.66, 0.94, 1.31, 1.69], // seated cable row
-      lat_pulldown:  [0.44, 0.66, 0.94, 1.31, 1.69], // lat pulldown
-      seated_db_ohp: [0.329, 0.532, 0.785, 1.101, 1.443], // seated DB shoulder press total load (SL per-hand @ 158lb: 26,42,62,87,114 → ×2)
-      lateral_raise: [0.10, 0.17, 0.28, 0.42, 0.58], // lateral raise (per hand ×2)
-      rear_delt_fly: [0.101, 0.177, 0.253, 0.367, 0.506], // DB reverse fly total load (SL per-hand: 8,14,20,29,40)
-      machine_rear_delt: [0.310, 0.525, 0.823, 1.190, 1.595], // machine reverse fly total load (SL @ 158lb: 49,83,130,188,252)
-      barbell_curl:  [0.25, 0.38, 0.56, 0.78, 1.03], // barbell curl
-      db_curl:       [0.177, 0.304, 0.443, 0.620, 0.835], // dumbbell curl total load (SL per-hand: 14,24,35,49,66)
-      hammer_curl:   [0.190, 0.316, 0.468, 0.658, 0.886], // hammer curl total load (SL per-hand: 15,25,37,52,70)
-      tricep_ext:    [0.19, 0.31, 0.47, 0.67, 0.91], // overhead tricep ext / pushdown
-      dips:          [0.50, 0.75, 1.25, 1.75, 2.25], // weighted dips (added weight)
+      bench:         [0.50, 0.75, 1.25, 1.75, 2.00],
+      db_bench:      [0.38, 0.58, 0.88, 1.25, 1.63],
+      incline_db:    [0.34, 0.52, 0.80, 1.13, 1.47],
+      db_fly:        [0.177, 0.304, 0.430, 0.608, 0.823],
+      squat:         [0.75, 1.25, 1.50, 2.25, 2.75],
+      deadlift:      [1.00, 1.50, 2.00, 2.75, 3.25],
+      rdl:           [0.75, 1.10, 1.50, 2.10, 2.65],
+      leg_press:     [1.25, 1.75, 2.50, 3.25, 4.00],
+      leg_curl:      [0.38, 0.56, 0.78, 1.06, 1.36],
+      barbell_row:   [0.50, 0.75, 1.00, 1.50, 1.75],
+      db_row:        [0.532, 0.797, 1.139, 1.544, 2.000],
+      cable_row:     [0.44, 0.66, 0.94, 1.31, 1.69],
+      lat_pulldown:  [0.44, 0.66, 0.94, 1.31, 1.69],
+      seated_db_ohp: [0.329, 0.532, 0.785, 1.101, 1.443],
+      lateral_raise: [0.10, 0.17, 0.28, 0.42, 0.58],
+      rear_delt_fly: [0.101, 0.177, 0.253, 0.367, 0.506],
+      machine_rear_delt: [0.310, 0.525, 0.823, 1.190, 1.595],
+      barbell_curl:  [0.25, 0.38, 0.56, 0.78, 1.03],
+      db_curl:       [0.177, 0.304, 0.443, 0.620, 0.835],
+      hammer_curl:   [0.190, 0.316, 0.468, 0.658, 0.886],
+      tricep_ext:    [0.19, 0.31, 0.47, 0.67, 0.91],
+      dips:          [0.50, 0.75, 1.25, 1.75, 2.25],
     };
 
-    // Per-muscle: ordered list of sl keys to try, best match for exercises logged.
-    // The scorer picks the SL standard matching whichever exercise the user has logged.
     const MUSCLE_SL_PRIORITY = {
       chest:      ["bench","db_bench","incline_db","db_fly","dips"],
       quads:      ["squat","leg_press"],
@@ -203,14 +184,12 @@
       calves:     ["squat","leg_press"],
     };
 
-    // Map exercise sl key → thresholds at current bodyweight
     function getThresholds(slKey, bw) {
       const ratios = SL_RATIOS[slKey];
       if (!ratios) return null;
       return ratios.map(r => Math.round(r * bw));
     }
 
-    // Score 0–100 given an effective 1RM and the 5 tier thresholds
     function scoreFromTiers(oneRM, tiers) {
       if (!tiers || oneRM <= 0) return 0;
       const [beg, nov, int_, adv, eli] = tiers;
@@ -224,20 +203,20 @@
 
     function muscleScore(muscle, effectiveRM, bw, loggedSlKeys) {
       if (effectiveRM <= 0) return 0;
-      // Find best SL standard that matches an exercise the user has actually logged
       const priority = MUSCLE_SL_PRIORITY[muscle] || [];
       const slKey = priority.find(k => loggedSlKeys.has(k)) || priority[0];
       const tiers = getThresholds(slKey, bw);
       return scoreFromTiers(effectiveRM, tiers);
     }
 
+    // Swiss palette: single-axis grayscale. Elite gets the accent red.
     function scoreColor(score) {
-      if (score === 0)  return "#1a1a2e";
-      if (score <= 20)  return "#c0392b";
-      if (score <= 40)  return "#e67e22";
-      if (score <= 60)  return "#f1c40f";
-      if (score <= 80)  return "#27ae60";
-      return "#8e44ad";
+      if (score === 0)  return "#e0e0e0";
+      if (score <= 20)  return "#bbbbbb";
+      if (score <= 40)  return "#888888";
+      if (score <= 60)  return "#555555";
+      if (score <= 80)  return "#222222";
+      return "#CC0000";
     }
     function scoreLabel(score) {
       if (score === 0)  return "Untrained";
@@ -250,7 +229,6 @@
 
     // ─── DATE UTILS ──────────────────────────────────────────────────────────
     const toDateStr = (d) => d.toISOString().slice(0, 10);
-    // Use local date, not UTC — avoids wrong date in evening hours for US timezones
     const today = () => {
       const d = new Date();
       const yr = d.getFullYear();
@@ -269,13 +247,10 @@
         if (diff === 1) { cur++; longest = Math.max(longest, cur); }
         else cur = 1;
       }
-      // Current streak: start from today if active, or yesterday if not yet active today.
-      // Only resets to 0 if neither today nor yesterday is active (i.e. genuinely missed a day).
       const todayStr = today();
       const yesterdayDate = new Date(todayStr);
       yesterdayDate.setDate(yesterdayDate.getDate() - 1);
       const yesterdayStr = toDateStr(yesterdayDate);
-      // Pick the most recent start point: today if logged, else yesterday if logged
       let startStr = null;
       if (allActive.has(todayStr)) startStr = todayStr;
       else if (allActive.has(yesterdayStr)) startStr = yesterdayStr;
@@ -292,7 +267,6 @@
     }
 
     // ─── VOLUME UTILS ────────────────────────────────────────────────────────
-    // Total volume = sum of (weight × reps) across all sets, using total load for DBs
     function workoutVolume(w) {
       if (w.cardio || !w.sets) return 0;
       const map = EXERCISE_MAP[w.exercise];
@@ -311,129 +285,194 @@
     }
 
     // ─── STYLES ──────────────────────────────────────────────────────────────
+    const ACCENT = "#CC0000";
     const S = {
-      app: { fontFamily:"'DM Sans','Helvetica Neue',sans-serif", background:"#0d1117", color:"#e8eaf6", minHeight:"100vh", maxWidth:480, margin:"0 auto", display:"flex", flexDirection:"column", position:"relative" },
-      header: { display:"flex", justifyContent:"space-between", alignItems:"center", padding:"10px 20px 10px", paddingTop:"calc(env(safe-area-inset-top, 0px) + 14px)", borderBottom:"1px solid #1e2535", background:"#0d1117", position:"sticky", top:0, zIndex:10 },
-      logo: { display:"flex", alignItems:"center", gap:8 },
-      logoIcon: { fontSize:20, color:"#e67e22" },
-      logoText: { fontSize:18, fontWeight:800, letterSpacing:4, color:"#e8eaf6" },
-      streakBadge: { display:"flex", alignItems:"center", gap:4, background:"#1e2535", borderRadius:20, padding:"4px 12px" },
-      streakFire: { fontSize:16 },
-      streakNum: { fontSize:16, fontWeight:700, color:"#f1c40f" },
-      main: { flex:1, overflowY:"auto", paddingBottom:80 },
-      page: { padding:"16px 16px 24px" },
-      pageTitle: { fontSize:22, fontWeight:700, margin:"0 0 16px", letterSpacing:1 },
-      streakRow: { display:"flex", gap:10, marginBottom:14 },
-      statCard: { flex:1, background:"#141b2d", borderRadius:12, padding:"12px 8px", textAlign:"center", border:"1px solid #1e2535" },
-      statVal: { fontSize:24, fontWeight:800, color:"#f1c40f" },
-      statLbl: { fontSize:10, color:"#8892a4", marginTop:2, letterSpacing:0.5 },
-      weekRow: { display:"flex", gap:6, marginBottom:16 },
-      weekDay: { flex:1, background:"#141b2d", borderRadius:8, padding:"6px 4px", textAlign:"center", border:"1px solid #1e2535" },
-      weekDayWorked: { background:"#1a3a2a", border:"1px solid #27ae60" },
-      weekDayRest: { background:"#1a2a3a", border:"1px solid #2980b9" },
-      weekDayToday: { border:"1px solid #f1c40f" },
-      weekDayLabel: { display:"block", fontSize:9, color:"#8892a4", letterSpacing:0.5 },
-      weekDayDot: { display:"block", fontSize:10, marginTop:2 },
-      bodyMapWrapper: { display:"flex", justifyContent:"center", marginBottom:16 },
-      bodySvg: { width:"100%", maxWidth:360, height:"auto" },
-      actionRow: { display:"flex", gap:10, marginBottom:12 },
-      btnPrimary: { flex:1, background:"#e67e22", color:"#fff", border:"none", borderRadius:10, padding:"13px 16px", fontSize:15, fontWeight:700, cursor:"pointer", letterSpacing:0.5 },
-      btnSecondary: { flex:1, background:"#1e2535", color:"#8892a4", border:"1px solid #2a3450", borderRadius:10, padding:"13px 16px", fontSize:14, fontWeight:600, cursor:"pointer" },
-      btnFlash: { background:"#27ae60" },
-      restBadge: { flex:1, textAlign:"center", padding:"13px 0", color:"#2980b9", fontSize:14, fontWeight:600 },
-      trainedBadge: { flex:1, textAlign:"center", padding:"13px 0", color:"#27ae60", fontSize:14, fontWeight:600 },
-      legend: { display:"flex", flexWrap:"wrap", gap:8, justifyContent:"center" },
-      legendItem: { display:"flex", alignItems:"center", gap:4 },
-      legendDot: { width:8, height:8, borderRadius:"50%", flexShrink:0 },
-      legendLabel: { fontSize:11, color:"#8892a4" },
-      modalOverlay: { position:"fixed", inset:0, background:"rgba(0,0,0,0.75)", zIndex:100, display:"flex", alignItems:"flex-end", justifyContent:"center" },
-      modal: { background:"#141b2d", borderRadius:"20px 20px 0 0", padding:24, width:"100%", maxWidth:480, borderTop:"3px solid", maxHeight:"70vh", overflowY:"auto" },
-      modalHeader: { display:"flex", alignItems:"center", gap:10, marginBottom:16 },
-      modalDot: { width:14, height:14, borderRadius:"50%", flexShrink:0 },
-      modalTitle: { flex:1, margin:0, fontSize:20, fontWeight:700 },
-      modalClose: { background:"none", border:"none", color:"#8892a4", fontSize:18, cursor:"pointer", padding:4 },
-      modalScore: { textAlign:"center", marginBottom:16 },
-      modalScoreNum: { fontSize:52, fontWeight:900, lineHeight:1 },
-      modalScoreLabel: { fontSize:14, color:"#8892a4", marginTop:4, letterSpacing:2, textTransform:"uppercase" },
-      modalRM: { textAlign:"center", marginBottom:16, color:"#8892a4", fontSize:14 },
-      modalSectionTitle: { fontSize:12, color:"#8892a4", letterSpacing:2, textTransform:"uppercase", marginBottom:10 },
-      modalContrib: { display:"flex", justifyContent:"space-between", alignItems:"center", padding:"10px 0", borderBottom:"1px solid #1e2535" },
+      app: {
+        fontFamily:"'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif",
+        background:"#ffffff", color:"#111111",
+        minHeight:"100vh", maxWidth:480, margin:"0 auto",
+        display:"flex", flexDirection:"column",
+      },
+      header: {
+        display:"flex", justifyContent:"space-between", alignItems:"center",
+        padding:"0 20px", paddingTop:"env(safe-area-inset-top, 0px)",
+        height:"calc(env(safe-area-inset-top, 0px) + 52px)",
+        borderBottom:"1px solid #111111", background:"#ffffff",
+        position:"sticky", top:0, zIndex:10,
+      },
+      logo: { display:"flex", alignItems:"baseline", gap:8 },
+      logoText: { fontSize:15, fontWeight:900, letterSpacing:"0.14em", color:"#111111", textTransform:"uppercase" },
+      logoSub: { fontSize:9, fontWeight:600, color:"#999999", letterSpacing:"0.1em", textTransform:"uppercase" },
+      streakBadge: { display:"flex", alignItems:"baseline", gap:4 },
+      streakNum: { fontSize:20, fontWeight:800, color:"#111111", lineHeight:1 },
+      streakLabel: { fontSize:9, color:"#999999", letterSpacing:"0.1em", textTransform:"uppercase" },
+      main: { flex:1, overflowY:"auto", paddingBottom:72 },
+      page: { padding:"20px 20px 32px" },
+      pageTitle: { fontSize:11, fontWeight:700, letterSpacing:"0.12em", textTransform:"uppercase", color:"#999999", margin:"0 0 20px", paddingBottom:12, borderBottom:"1px solid #e8e8e8" },
+
+      statGridOuter: { borderBottom:"1px solid #e0e0e0" },
+      statGrid: { display:"grid", gridTemplateColumns:"repeat(3, 1fr)" },
+      statCard: {
+        background:"#ffffff", padding:"16px 14px",
+        borderRight:"1px solid #e0e0e0",
+      },
+      statVal: { fontSize:32, fontWeight:800, color:"#111111", lineHeight:1 },
+      statLbl: { fontSize:9, color:"#999999", marginTop:6, letterSpacing:"0.1em", textTransform:"uppercase" },
+
+      weekRow: { display:"flex", borderBottom:"1px solid #e0e0e0" },
+      weekDay: { flex:1, background:"#ffffff", borderRight:"1px solid #e0e0e0", padding:"10px 2px", textAlign:"center" },
+      weekDayWorked: { background:"#111111" },
+      weekDayRest: { background:"#555555" },
+      weekDayToday: { outline:"2px solid "+ACCENT, outlineOffset:"-2px" },
+      weekDayLabel: { display:"block", fontSize:8, color:"#aaaaaa", letterSpacing:"0.08em", textTransform:"uppercase" },
+      weekDayLabelDark: { color:"rgba(255,255,255,0.5)" },
+      weekDayDot: { display:"block", fontSize:9, marginTop:3, color:"#cccccc" },
+      weekDayDotDark: { color:"rgba(255,255,255,0.85)" },
+      weekDayVol: { display:"block", fontSize:8, color:"#aaaaaa", marginTop:2 },
+      weekDayVolDark: { color:"rgba(255,255,255,0.5)" },
+
+      bodyMapWrapper: {
+        display:"flex", flexDirection:"column", alignItems:"center",
+        padding:"28px 20px 20px", borderBottom:"1px solid #e0e0e0",
+        background:"#fafafa",
+      },
+      bodyMapLabel: { fontSize:9, letterSpacing:"0.12em", textTransform:"uppercase", color:"#aaaaaa", marginBottom:16 },
+      bodySvg: { width:"100%", maxWidth:340, height:"auto" },
+
+      actionRow: { display:"flex", borderBottom:"1px solid #e0e0e0" },
+      btnPrimary: {
+        flex:1, background:"#111111", color:"#ffffff", border:"none",
+        borderRight:"1px solid #000000",
+        padding:"16px", fontSize:11, fontWeight:700, cursor:"pointer",
+        letterSpacing:"0.1em", textTransform:"uppercase",
+      },
+      btnSecondary: {
+        flex:1, background:"#ffffff", color:"#111111", border:"none",
+        borderRight:"1px solid #e0e0e0",
+        padding:"16px", fontSize:11, fontWeight:600, cursor:"pointer",
+        letterSpacing:"0.06em",
+      },
+      btnFlash: { background:"#333333" },
+      restBadge: { flex:1, textAlign:"center", padding:"16px 0", color:"#666666", fontSize:11, fontWeight:600, letterSpacing:"0.06em" },
+      trainedBadge: { flex:1, textAlign:"center", padding:"16px 0", color:"#111111", fontSize:11, fontWeight:700, letterSpacing:"0.06em" },
+
+      bwRow: {
+        display:"flex", alignItems:"center", gap:10,
+        padding:"12px 20px", borderBottom:"1px solid #e0e0e0",
+        background:"#ffffff",
+      },
+      bwLabel: { fontSize:10, color:"#999999", letterSpacing:"0.1em", textTransform:"uppercase", flexShrink:0 },
+      bwInput: {
+        width:64, background:"transparent", border:"none",
+        borderBottom:"1px solid #d0d0d0", padding:"4px 0",
+        color:"#111111", fontSize:18, fontWeight:800,
+        textAlign:"center", outline:"none",
+      },
+      bwUnit: { fontSize:10, color:"#999999" },
+      bwHint: { fontSize:10, color:"#cccccc", marginLeft:"auto" },
+
+      legend: { display:"flex", flexWrap:"wrap", gap:12, padding:"12px 20px", borderBottom:"1px solid #e0e0e0", background:"#ffffff" },
+      legendItem: { display:"flex", alignItems:"center", gap:5 },
+      legendDot: { width:8, height:8, flexShrink:0 },
+      legendLabel: { fontSize:10, color:"#888888", letterSpacing:"0.04em" },
+
+      // Modal
+      modalOverlay: { position:"fixed", inset:0, background:"rgba(0,0,0,0.6)", zIndex:100, display:"flex", alignItems:"flex-end", justifyContent:"center" },
+      modal: { background:"#ffffff", borderTop:"3px solid #111111", padding:"24px 20px", width:"100%", maxWidth:480, maxHeight:"72vh", overflowY:"auto" },
+      modalHeader: { display:"flex", alignItems:"center", gap:12, marginBottom:0, paddingBottom:16, borderBottom:"1px solid #e8e8e8" },
+      modalColorBar: { width:3, height:24, flexShrink:0 },
+      modalTitle: { flex:1, margin:0, fontSize:16, fontWeight:800, letterSpacing:"0.06em", textTransform:"uppercase" },
+      modalClose: { background:"none", border:"none", color:"#aaaaaa", fontSize:22, cursor:"pointer", padding:0, lineHeight:1, fontWeight:300 },
+      modalScore: { padding:"20px 0 16px", borderBottom:"1px solid #e8e8e8", marginBottom:16 },
+      modalScoreNum: { fontSize:72, fontWeight:900, lineHeight:1, color:"#111111" },
+      modalScoreLabel: { fontSize:10, color:"#999999", marginTop:6, letterSpacing:"0.12em", textTransform:"uppercase" },
+      modalRM: { marginBottom:0, color:"#888888", fontSize:13 },
+      modalSectionTitle: { fontSize:10, color:"#aaaaaa", letterSpacing:"0.1em", textTransform:"uppercase", marginBottom:12, marginTop:20, paddingBottom:8, borderBottom:"1px solid #f0f0f0" },
+      modalContrib: { display:"flex", justifyContent:"space-between", alignItems:"center", padding:"12px 0", borderBottom:"1px solid #f5f5f5" },
       modalExName: { fontWeight:600, fontSize:14 },
-      modalExDetail: { fontSize:12, color:"#8892a4" },
-      modalEmpty: { textAlign:"center", color:"#8892a4", padding:"20px 0", fontSize:14 },
-      formCard: { background:"#141b2d", borderRadius:16, padding:20, border:"1px solid #1e2535", marginBottom:20 },
-      formGroup: { marginBottom:14 },
-      formRow: { display:"flex", gap:10 },
-      label: { display:"block", fontSize:11, color:"#8892a4", letterSpacing:1, marginBottom:6, textTransform:"uppercase" },
-      input: { width:"100%", background:"#0d1117", border:"1px solid #2a3450", borderRadius:8, padding:"10px 12px", color:"#e8eaf6", fontSize:15, outline:"none", boxSizing:"border-box" },
-      select: { width:"100%", background:"#0d1117", border:"1px solid #2a3450", borderRadius:8, padding:"10px 12px", color:"#e8eaf6", fontSize:15, outline:"none", boxSizing:"border-box" },
-      rmPreview: { textAlign:"center", padding:"10px 0 14px", color:"#8892a4", fontSize:14 },
-      savedTitle: { fontSize:12, color:"#8892a4", letterSpacing:2, textTransform:"uppercase", marginBottom:10 },
-      savedItem: { display:"flex", justifyContent:"space-between", padding:"10px 0", borderBottom:"1px solid #1e2535" },
-      savedEx: { fontWeight:600, fontSize:14 },
-      savedDetail: { fontSize:13, color:"#8892a4" },
-      tabRow: { display:"flex", gap:8, marginBottom:20 },
-      tabBtn: { flex:1, background:"#141b2d", border:"1px solid #1e2535", borderRadius:8, padding:"9px 0", color:"#8892a4", fontSize:13, fontWeight:600, cursor:"pointer" },
-      tabBtnActive: { background:"#1e2535", color:"#e8eaf6", borderColor:"#e67e22" },
-      muscleRow: { display:"flex", justifyContent:"space-between", alignItems:"center", padding:"12px 0", borderBottom:"1px solid #1e2535" },
-      muscleRowLeft: { display:"flex", alignItems:"center", gap:10, minWidth:140 },
-      muscleColorDot: { width:12, height:12, borderRadius:"50%", flexShrink:0 },
-      muscleRowName: { fontSize:14, fontWeight:600 },
-      muscleRowLabel: { fontSize:11, color:"#8892a4" },
-      muscleRowRight: { display:"flex", alignItems:"center", gap:10, flex:1, marginLeft:10 },
-      muscleBarBg: { flex:1, height:6, background:"#1e2535", borderRadius:3, overflow:"hidden" },
-      muscleBarFill: { height:"100%", borderRadius:3 },
-      muscleRowScore: { fontSize:14, fontWeight:700, minWidth:28, textAlign:"right", color:"#8892a4" },
-      historyItem: { padding:"12px 0", borderBottom:"1px solid #1e2535" },
-      historyDate: { fontSize:11, color:"#8892a4", marginBottom:2 },
-      historyEx: { fontSize:15, fontWeight:600 },
-      historyDetail: { fontSize:13, color:"#8892a4" },
-      historyNotes: { fontSize:12, color:"#5a6370", marginTop:3, fontStyle:"italic" },
-      emptyState: { textAlign:"center", padding:"40px 0", color:"#8892a4", fontSize:15 },
-      calGrid: { display:"grid", gridTemplateColumns:"repeat(7, 1fr)", gap:4, marginBottom:16 },
-      calHeader: { textAlign:"center", fontSize:10, color:"#8892a4", padding:"4px 0" },
-      calDay: { textAlign:"center", padding:"8px 2px", borderRadius:6, fontSize:11, color:"#5a6370", background:"#141b2d" },
-      calDayWorked: { background:"#1a3a2a", color:"#27ae60", fontWeight:700 },
-      calDayRest: { background:"#1a2a3a", color:"#2980b9" },
-      calDayToday: { outline:"1px solid #f1c40f" },
-      calLegend: { display:"flex", gap:16, justifyContent:"center" },
-      calLegendItem: { display:"flex", alignItems:"center", gap:6, fontSize:12, color:"#8892a4" },
-      calLegendDot: { width:10, height:10, borderRadius:"50%", display:"inline-block" },
-      nav: { position:"fixed", bottom:0, left:"50%", transform:"translateX(-50%)", width:"100%", maxWidth:480, background:"#0d1117", borderTop:"1px solid #1e2535", display:"flex", zIndex:20, paddingBottom:"env(safe-area-inset-bottom, 0px)" },
-      navBtn: { flex:1, display:"flex", flexDirection:"column", alignItems:"center", gap:2, padding:"10px 0", background:"none", border:"none", color:"#5a6370", cursor:"pointer" },
-      navBtnActive: { color:"#e67e22" },
-      navIcon: { fontSize:18 },
-      navLabel: { fontSize:10, letterSpacing:0.5 },
+      modalExDetail: { fontSize:11, color:"#888888" },
+      modalEmpty: { color:"#aaaaaa", padding:"24px 0", fontSize:13, letterSpacing:"0.02em" },
+
+      // Form
+      formSection: { background:"#ffffff", border:"1px solid #e0e0e0", padding:"20px 20px", marginBottom:1 },
+      formGroup: { marginBottom:20 },
+      formRow: { display:"flex", gap:16 },
+      label: { display:"block", fontSize:10, color:"#999999", letterSpacing:"0.1em", marginBottom:10, textTransform:"uppercase" },
+      input: { width:"100%", background:"transparent", border:"none", borderBottom:"1px solid #d8d8d8", padding:"10px 0", color:"#111111", fontSize:15, outline:"none", boxSizing:"border-box", borderRadius:0 },
+      select: { width:"100%", background:"transparent", border:"none", borderBottom:"1px solid #d8d8d8", padding:"10px 0", color:"#111111", fontSize:15, outline:"none", boxSizing:"border-box", borderRadius:0, appearance:"none", WebkitAppearance:"none" },
+      savedTitle: { fontSize:10, color:"#999999", letterSpacing:"0.1em", textTransform:"uppercase", marginTop:28, marginBottom:12, paddingTop:20, borderTop:"1px solid #e8e8e8" },
+      savedItem: { display:"flex", justifyContent:"space-between", alignItems:"flex-start", padding:"12px 0", borderBottom:"1px solid #f0f0f0" },
+      savedEx: { fontWeight:700, fontSize:14 },
+      savedDetail: { fontSize:12, color:"#888888" },
+
+      // Tabs
+      tabRow: { display:"flex", borderBottom:"1px solid #e0e0e0", marginBottom:20 },
+      tabBtn: { flex:1, background:"transparent", border:"none", borderBottom:"2px solid transparent", marginBottom:"-1px", padding:"12px 0", color:"#aaaaaa", fontSize:10, fontWeight:700, cursor:"pointer", letterSpacing:"0.1em", textTransform:"uppercase" },
+      tabBtnActive: { color:"#111111", borderBottomColor:"#111111" },
+
+      // Muscle list
+      muscleRow: { display:"flex", justifyContent:"space-between", alignItems:"center", padding:"11px 0", borderBottom:"1px solid #f0f0f0" },
+      muscleRowLeft: { display:"flex", alignItems:"center", gap:10, width:150 },
+      muscleColorDot: { width:8, height:8, flexShrink:0 },
+      muscleRowName: { fontSize:13, fontWeight:600 },
+      muscleRowLabel: { fontSize:10, color:"#aaaaaa", letterSpacing:"0.04em" },
+      muscleRowRight: { display:"flex", alignItems:"center", gap:10, flex:1, marginLeft:8 },
+      muscleBarBg: { flex:1, height:1, background:"#e8e8e8", overflow:"hidden" },
+      muscleBarFill: { height:"100%" },
+      muscleRowScore: { fontSize:13, fontWeight:700, minWidth:28, textAlign:"right", color:"#111111" },
+
+      // History
+      historyItem: { padding:"14px 0", borderBottom:"1px solid #f0f0f0" },
+      historyDate: { fontSize:10, color:"#aaaaaa", marginBottom:4, letterSpacing:"0.04em" },
+      historyEx: { fontSize:14, fontWeight:700 },
+      historyDetail: { fontSize:12, color:"#888888", marginTop:2 },
+      historyNotes: { fontSize:11, color:"#bbbbbb", marginTop:4, fontStyle:"italic" },
+      emptyState: { padding:"48px 0", color:"#cccccc", fontSize:13, letterSpacing:"0.04em" },
+
+      // Calendar
+      calGrid: { display:"grid", gridTemplateColumns:"repeat(7, 1fr)", gap:2, marginBottom:16 },
+      calHeader: { textAlign:"center", fontSize:9, color:"#aaaaaa", padding:"6px 0", letterSpacing:"0.08em", textTransform:"uppercase" },
+      calDay: { textAlign:"center", padding:"8px 2px", fontSize:11, color:"#cccccc", background:"#f8f8f8" },
+      calDayWorked: { background:"#111111", color:"#ffffff", fontWeight:700 },
+      calDayRest: { background:"#777777", color:"#ffffff" },
+      calDayToday: { outline:"2px solid "+ACCENT, outlineOffset:"-1px" },
+      calLegend: { display:"flex", gap:20, justifyContent:"flex-start", marginTop:8 },
+      calLegendItem: { display:"flex", alignItems:"center", gap:6, fontSize:10, color:"#888888", letterSpacing:"0.04em" },
+      calLegendDot: { width:10, height:10, display:"inline-block" },
+
+      // Nav
+      nav: {
+        position:"fixed", bottom:0, left:"50%", transform:"translateX(-50%)",
+        width:"100%", maxWidth:480, background:"#ffffff",
+        borderTop:"1px solid #111111", display:"flex", zIndex:20,
+        paddingBottom:"env(safe-area-inset-bottom, 0px)",
+      },
+      navBtn: { flex:1, display:"flex", flexDirection:"column", alignItems:"center", gap:3, padding:"12px 0", background:"none", border:"none", borderTop:"2px solid transparent", color:"#bbbbbb", cursor:"pointer" },
+      navBtnActive: { color:"#111111", borderTopColor:"#111111" },
+      navIcon: { fontSize:15 },
+      navLabel: { fontSize:9, letterSpacing:"0.1em", textTransform:"uppercase", fontWeight:700 },
+
+      // Inline form button variants
+      btnInlineEdit: { background:"none", border:"1px solid #d8d8d8", color:"#888888", fontSize:11, padding:"5px 10px", cursor:"pointer", letterSpacing:"0.04em" },
+      btnInlineDelete: { background:"none", border:"1px solid #d8d8d8", color:"#CC0000", fontSize:11, padding:"5px 10px", cursor:"pointer" },
+      btnAddSet: { background:"transparent", border:"1px solid #d8d8d8", color:"#666666", padding:"8px 14px", fontSize:11, fontWeight:600, cursor:"pointer", letterSpacing:"0.06em" },
     };
 
-    // ─── BODY MAP (anatomical) ──────────────────────────────────────────────────
+    // ─── BODY MAP ─────────────────────────────────────────────────────────────
     function BodyMap({ muscleData, onMuscleClick }) {
       const [hov, setHov] = useState(null);
-      const c = (m) => muscleData[m]?.color || "#1e2535";
-      const mp = (m) => ({ fill: c(m), cursor:"pointer", opacity: hov === m ? 0.7 : 1 });
+      const c = (m) => muscleData[m]?.color || "#e8e8e8";
+      const mp = (m) => ({ fill: c(m), cursor:"pointer", opacity: hov === m ? 0.65 : 1, transition:"opacity 0.12s" });
       const eh = (m) => ({ onMouseEnter:()=>setHov(m), onMouseLeave:()=>setHov(null), onTouchStart:()=>setHov(m), onClick:()=>onMuscleClick(m) });
       return (
         <svg viewBox="0 0 400 500" style={S.bodySvg} xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="bodyAura" cx="50%" cy="44%" r="48%">
-              <stop offset="0%" stopColor="#1c2540" stopOpacity="0.7"/>
-              <stop offset="100%" stopColor="#0d1117" stopOpacity="0"/>
-            </radialGradient>
-            <linearGradient id="sheenGrad" x1="0.2" y1="0" x2="0.45" y2="1">
-              <stop offset="0%" stopColor="rgba(255,255,255,0.13)"/>
-              <stop offset="55%" stopColor="rgba(255,255,255,0.015)"/>
-              <stop offset="100%" stopColor="rgba(0,0,0,0.1)"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="100" cy="250" rx="86" ry="230" fill="url(#bodyAura)"/>
-          <ellipse cx="300" cy="250" rx="86" ry="230" fill="url(#bodyAura)"/>
-          <text x="100" y="492" textAnchor="middle" fill="#33405c" fontSize="8.5" fontWeight="600" letterSpacing="5">FRONT</text>
-          <text x="300" y="492" textAnchor="middle" fill="#33405c" fontSize="8.5" fontWeight="600" letterSpacing="5">BACK</text>
-          <line x1="200" y1="12" x2="200" y2="484" stroke="#1a2235" strokeWidth="1" strokeDasharray="3,7"/>
+          <text x="100" y="492" textAnchor="middle" fill="#cccccc" fontSize="8" fontWeight="700" letterSpacing="6">FRONT</text>
+          <text x="300" y="492" textAnchor="middle" fill="#cccccc" fontSize="8" fontWeight="700" letterSpacing="6">BACK</text>
+          <line x1="200" y1="12" x2="200" y2="484" stroke="#e8e8e8" strokeWidth="1" strokeDasharray="4,8"/>
 
           {/* ── FRONT ── */}
           <g>
-            <g fill="#161d2c">
+            <g fill="#eeeeee">
               <ellipse cx="100" cy="50" rx="20" ry="27"/>
               <path d="M 92,72 L 90,101 L 110,101 L 108,72 C 103,79 97,79 92,72 Z"/>
               <path d="M 76,100 C 62,101 51,114 47,131 C 44,153 48,182 50,205 C 48,228 49,257 55,283 L 67,283 C 65,257 64,228 65,205 C 67,182 69,158 69,140 C 69,122 74,108 77,104 Z"/>
@@ -483,45 +522,26 @@
               <path d="M 117,367 C 123,387 125,414 123,438 C 121,448 116,451 110,449 C 107,445 107,432 108,414 C 109,394 112,373 115,368 Z"/>
               <path d="M 128,367 C 133,385 135,410 133,432 C 131,441 126,444 121,442 C 119,437 119,425 120,409 C 121,390 124,373 127,368 Z"/>
             </g>
-            <g fill="none" stroke="#0b1020" strokeLinecap="round" pointerEvents="none" opacity="0.85">
-              <line x1="100" y1="103" x2="100" y2="156" strokeWidth="1.1"/>
-              <path d="M 72,140 Q 86,156 99,154" strokeWidth="1"/>
-              <path d="M 128,140 Q 114,156 101,154" strokeWidth="1"/>
-              <path d="M 80,101 Q 100,108 120,101" strokeWidth="0.8"/>
-              <path d="M 74,104 Q 65,116 61,134" strokeWidth="0.7"/>
-              <path d="M 126,104 Q 135,116 139,134" strokeWidth="0.7"/>
+            <g fill="none" stroke="#d0d0d0" strokeLinecap="round" pointerEvents="none" opacity="0.7">
+              <line x1="100" y1="103" x2="100" y2="156" strokeWidth="1"/>
+              <path d="M 72,140 Q 86,156 99,154" strokeWidth="0.8"/>
+              <path d="M 128,140 Q 114,156 101,154" strokeWidth="0.8"/>
+              <path d="M 80,101 Q 100,108 120,101" strokeWidth="0.7"/>
               <line x1="100" y1="159" x2="100" y2="238" strokeWidth="1"/>
               <path d="M 83,176 Q 91,173 100,174 Q 109,173 117,176" strokeWidth="0.7"/>
               <path d="M 82,194 Q 90,191 100,192 Q 110,191 118,194" strokeWidth="0.7"/>
               <path d="M 82,212 Q 90,209 100,210 Q 110,209 118,212" strokeWidth="0.7"/>
-              <path d="M 75,158 Q 80,164 82,174" strokeWidth="0.6"/>
-              <path d="M 125,158 Q 120,164 118,174" strokeWidth="0.6"/>
-              <path d="M 61,170 Q 64,182 63,196" strokeWidth="0.55"/>
-              <path d="M 139,170 Q 136,182 137,196" strokeWidth="0.55"/>
               <path d="M 84,256 C 82,300 80,335 82,360" strokeWidth="0.7"/>
-              <path d="M 100,254 C 100,300 100,340 100,362" strokeWidth="0.6" opacity="0.5"/>
+              <path d="M 100,254 C 100,300 100,340 100,362" strokeWidth="0.5" opacity="0.5"/>
               <path d="M 116,256 C 118,300 120,335 118,360" strokeWidth="0.7"/>
-              <path d="M 86,338 Q 93,352 90,364" strokeWidth="0.6"/>
-              <path d="M 114,338 Q 107,352 110,364" strokeWidth="0.6"/>
-              <line x1="82" y1="369" x2="83" y2="446" strokeWidth="0.65"/>
-              <line x1="118" y1="369" x2="117" y2="446" strokeWidth="0.65"/>
-            </g>
-            <g fill="url(#sheenGrad)" pointerEvents="none" opacity="0.55">
-              <path d="M 99,102 C 85,101 73,105 69,116 C 66,127 70,143 79,152 C 87,157 99,156 99,156 Z"/>
-              <path d="M 101,102 C 115,101 127,105 131,116 C 134,127 130,143 121,152 C 113,157 101,156 101,156 Z"/>
-              <path d="M 76,101 C 65,101 57,110 55,125 C 54,137 60,144 69,143 C 76,141 78,131 78,118 C 78,108 79,102 76,101 Z"/>
-              <path d="M 124,101 C 135,101 143,110 145,125 C 146,137 140,144 131,143 C 124,141 122,131 122,118 C 122,108 121,102 124,101 Z"/>
-              <path d="M 66,147 C 58,152 54,170 54,190 C 54,201 59,205 64,203 C 69,200 70,187 69,169 C 68,153 69,148 66,147 Z"/>
-              <path d="M 134,147 C 142,152 146,170 146,190 C 146,201 141,205 136,203 C 131,200 130,187 131,169 C 132,153 131,148 134,147 Z"/>
-              <path d="M 84,158 C 80,180 79,206 81,228 C 84,237 90,240 100,240 C 110,240 116,237 119,228 C 121,206 120,180 116,158 Z"/>
-              <path d="M 81,250 C 73,278 69,318 71,352 C 73,366 80,371 89,369 C 96,366 99,357 100,340 C 101,314 99,278 94,254 Z"/>
-              <path d="M 119,250 C 127,278 131,318 129,352 C 127,366 120,371 111,369 C 104,366 101,357 100,340 C 99,314 101,278 106,254 Z"/>
+              <line x1="82" y1="369" x2="83" y2="446" strokeWidth="0.6"/>
+              <line x1="118" y1="369" x2="117" y2="446" strokeWidth="0.6"/>
             </g>
           </g>
 
           {/* ── BACK ── */}
           <g transform="translate(200,0)">
-            <g fill="#161d2c">
+            <g fill="#eeeeee">
               <ellipse cx="100" cy="50" rx="20" ry="27"/>
               <path d="M 92,72 L 90,101 L 110,101 L 108,72 C 103,79 97,79 92,72 Z"/>
               <path d="M 76,100 C 62,101 51,114 47,131 C 44,153 48,182 50,205 C 48,228 49,257 55,283 L 67,283 C 65,257 64,228 65,205 C 67,182 69,158 69,140 C 69,122 74,108 77,104 Z"/>
@@ -569,42 +589,26 @@
               <path d="M 117,394 C 123,414 125,440 123,460 C 121,469 116,472 110,470 C 107,466 107,454 108,436 C 109,416 112,398 115,395 Z"/>
               <path d="M 128,394 C 133,412 135,436 133,456 C 131,465 126,468 121,466 C 119,461 119,449 120,432 C 121,414 124,398 127,395 Z"/>
             </g>
-            <g fill="none" stroke="#0b1020" strokeLinecap="round" pointerEvents="none" opacity="0.85">
-              <line x1="100" y1="101" x2="100" y2="267" strokeWidth="1.1"/>
-              <path d="M 100,90 Q 78,100 70,118" strokeWidth="0.85"/>
-              <path d="M 100,90 Q 122,100 130,118" strokeWidth="0.85"/>
+            <g fill="none" stroke="#d0d0d0" strokeLinecap="round" pointerEvents="none" opacity="0.7">
+              <line x1="100" y1="101" x2="100" y2="267" strokeWidth="1"/>
+              <path d="M 100,90 Q 78,100 70,118" strokeWidth="0.8"/>
+              <path d="M 100,90 Q 122,100 130,118" strokeWidth="0.8"/>
               <path d="M 73,130 Q 86,136 100,137 Q 114,136 127,130" strokeWidth="0.7"/>
               <path d="M 75,178 Q 88,184 100,185 Q 112,184 125,178" strokeWidth="0.7"/>
               <path d="M 84,205 Q 92,210 100,211 Q 108,210 116,205" strokeWidth="0.7"/>
-              <path d="M 57,150 Q 66,160 71,176" strokeWidth="0.6"/>
-              <path d="M 143,150 Q 134,160 129,176" strokeWidth="0.6"/>
-              <line x1="93" y1="210" x2="93" y2="264" strokeWidth="0.55"/>
-              <line x1="107" y1="210" x2="107" y2="264" strokeWidth="0.55"/>
               <line x1="100" y1="256" x2="100" y2="328" strokeWidth="1"/>
-              <path d="M 66,304 Q 83,312 100,311 Q 117,312 134,304" strokeWidth="0.8"/>
+              <path d="M 66,304 Q 83,312 100,311 Q 117,312 134,304" strokeWidth="0.7"/>
               <path d="M 86,314 C 88,346 90,378 88,402" strokeWidth="0.6"/>
               <path d="M 114,314 C 112,346 110,378 112,402" strokeWidth="0.6"/>
-              <path d="M 60,154 Q 64,176 63,198" strokeWidth="0.55"/>
-              <path d="M 140,154 Q 136,176 137,198" strokeWidth="0.55"/>
-              <line x1="82" y1="396" x2="82" y2="466" strokeWidth="0.65"/>
-              <line x1="118" y1="396" x2="118" y2="466" strokeWidth="0.65"/>
-              <path d="M 68,432 Q 82,440 92,437" strokeWidth="0.5"/>
-              <path d="M 132,432 Q 118,440 108,437" strokeWidth="0.5"/>
-            </g>
-            <g fill="url(#sheenGrad)" pointerEvents="none" opacity="0.5">
-              <path d="M 100,76 C 86,80 73,92 67,106 C 63,116 65,128 73,132 C 82,136 92,133 100,128 C 108,133 118,136 127,132 C 135,128 137,116 133,106 C 127,92 114,80 100,76 Z"/>
-              <path d="M 73,130 C 69,146 70,166 75,180 C 82,189 92,192 100,192 C 108,192 118,189 125,180 C 130,166 131,146 127,130 C 117,136 100,138 100,138 C 100,138 83,136 73,130 Z"/>
-              <path d="M 70,136 C 64,158 64,188 71,212 C 76,225 84,232 93,231 C 97,227 98,217 98,204 C 95,184 87,162 80,146 C 76,138 72,136 70,136 Z"/>
-              <path d="M 130,136 C 136,158 136,188 129,212 C 124,225 116,232 107,231 C 103,227 102,217 102,204 C 105,184 113,162 120,146 C 124,138 128,136 130,136 Z"/>
-              <path d="M 78,256 C 69,266 64,284 65,304 C 66,320 75,329 87,328 C 95,327 99,320 100,309 C 100,294 98,272 93,260 C 89,253 83,253 78,256 Z"/>
-              <path d="M 122,256 C 131,266 136,284 135,304 C 134,320 125,329 113,328 C 105,327 101,320 100,309 C 100,294 102,272 107,260 C 111,253 117,253 122,256 Z"/>
+              <line x1="82" y1="396" x2="82" y2="466" strokeWidth="0.6"/>
+              <line x1="118" y1="396" x2="118" y2="466" strokeWidth="0.6"/>
             </g>
           </g>
         </svg>
       );
     }
 
-    // ─── STREAK RINGS ────────────────────────────────────────────────────────────
+    // ─── STREAK RINGS ─────────────────────────────────────────────────────────
     function StreakRings({ streak, workoutDays, restDays, volumeByDay }) {
       const ds = (off) => { const d = new Date(); d.setDate(d.getDate() - off); const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,"0"), a = String(d.getDate()).padStart(2,"0"); return `${y}-${m}-${a}`; };
       const active = new Set([...workoutDays, ...restDays]);
@@ -616,39 +620,49 @@
       const volPct = priorAvg > 0 ? Math.min(thisWeek / priorAvg, 1) : (thisWeek > 0 ? 1 : 0);
       const goal = Math.max(7, Math.ceil((streak.current || 1) / 7) * 7);
       const streakPct = Math.min((streak.current || 0) / goal, 1);
-      const rings = [ {r:54,pct:streakPct,col:"#e67e22"}, {r:40,pct:consistency,col:"#2980b9"}, {r:26,pct:volPct,col:"#27ae60"} ];
+
+      // Swiss palette: dark, mid-gray, light — no color
+      const rings = [
+        {r:54, pct:streakPct,   col:"#111111"},
+        {r:40, pct:consistency, col:"#666666"},
+        {r:26, pct:volPct,      col:"#bbbbbb"},
+      ];
       const CC = (r) => 2 * Math.PI * r;
       const rows = [
-        {col:"#e67e22", label:"Streak", sub:`${streak.current} / ${goal}-day goal`, val:`${Math.round(streakPct*100)}%`},
-        {col:"#2980b9", label:"30-Day Rate", sub:`${active30} of 30 days active`, val:`${Math.round(consistency*100)}%`},
-        {col:"#27ae60", label:"Weekly Volume", sub:"vs. prior 3-wk avg", val:`${Math.round(volPct*100)}%`},
+        { col:"#111111", label:"Streak",       sub:`${streak.current} / ${goal}-day goal`,    val:`${Math.round(streakPct*100)}%` },
+        { col:"#666666", label:"30-Day Rate",  sub:`${active30} of 30 days active`,            val:`${Math.round(consistency*100)}%` },
+        { col:"#bbbbbb", label:"Weekly Volume",sub:"vs. prior 3-wk avg",                       val:`${Math.round(volPct*100)}%` },
       ];
       return (
-        <div style={{display:"flex", alignItems:"center", gap:18, background:"#141b2d", border:"1px solid #1e2535", borderRadius:14, padding:"14px 16px", marginBottom:14}}>
-          <div style={{position:"relative", width:128, height:128, flexShrink:0}}>
-            <svg viewBox="0 0 160 160" width="128" height="128">
+        <div style={{ display:"flex", alignItems:"center", gap:16, borderBottom:"1px solid #e0e0e0", padding:"20px 20px" }}>
+          <div style={{ position:"relative", width:120, height:120, flexShrink:0 }}>
+            <svg viewBox="0 0 160 160" width="120" height="120">
               <g transform="rotate(-90 80 80)" fill="none" strokeLinecap="round">
                 {rings.map((rg,i) => (
                   <g key={i}>
-                    <circle cx="80" cy="80" r={rg.r} stroke="#1e2535" strokeWidth="11"/>
-                    <circle cx="80" cy="80" r={rg.r} stroke={rg.col} strokeWidth="11" strokeDasharray={CC(rg.r)} strokeDashoffset={CC(rg.r)*(1-rg.pct)} style={{transition:"stroke-dashoffset 0.9s cubic-bezier(.34,1,.4,1)"}}/>
+                    <circle cx="80" cy="80" r={rg.r} stroke="#f0f0f0" strokeWidth="10"/>
+                    <circle cx="80" cy="80" r={rg.r} stroke={rg.col} strokeWidth="10"
+                      strokeDasharray={CC(rg.r)}
+                      strokeDashoffset={CC(rg.r)*(1-rg.pct)}
+                      style={{transition:"stroke-dashoffset 0.9s cubic-bezier(.34,1,.4,1)"}}/>
                   </g>
                 ))}
               </g>
             </svg>
-            <div style={{position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"center", pointerEvents:"none"}}>
-              <div style={{fontSize:34, fontWeight:800, color:"#e67e22", lineHeight:1}}>{streak.current}</div>
+            <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", pointerEvents:"none" }}>
+              <div style={{ fontSize:28, fontWeight:900, color:"#111111", lineHeight:1 }}>{streak.current}</div>
+              <div style={{ fontSize:8, color:"#aaaaaa", letterSpacing:"0.1em", textTransform:"uppercase", marginTop:3 }}>days</div>
             </div>
           </div>
-          <div style={{flex:1, minWidth:0}}>
+          <div style={{ flex:1, minWidth:0 }}>
             {rows.map((r,i) => (
-              <div key={i} style={{display:"flex", alignItems:"center", gap:8, marginBottom:i<2?10:0}}>
-                <span style={{width:9, height:9, borderRadius:2, background:r.col, flexShrink:0}}/>
-                <div style={{flex:1, minWidth:0}}>
-                  <div style={{fontSize:13, fontWeight:600, color:"#e8eaf6"}}>{r.label}</div>
-                  <div style={{fontSize:11, color:"#8892a4"}}>{r.sub}</div>
+              <div key={i} style={{ display:"flex", alignItems:"center", gap:8, marginBottom:i<2?10:0 }}>
+                <span style={{ width:2, height:14, background:r.col, flexShrink:0 }}/>
+                <div style={{ flex:1, minWidth:0 }}>
+                  <div style={{ fontSize:12, fontWeight:700, color:"#111111", letterSpacing:"0.02em" }}>{r.label}</div>
+                  <div style={{ fontSize:10, color:"#aaaaaa", letterSpacing:"0.02em" }}>{r.sub}</div>
                 </div>
-                <div style={{fontSize:15, fontWeight:700, color:r.col}}>{r.val}</div>
+                <div style={{ fontSize:14, fontWeight:800, color:r.col }}>{r.val}</div>
               </div>
             ))}
           </div>
@@ -656,11 +670,10 @@
       );
     }
 
-    // ─── MUSCLE BALANCE RADAR ──────────────────────────────────────────────────────
+    // ─── MUSCLE RADAR ─────────────────────────────────────────────────────────
     const RADAR_ORDER = ["chest","front_delt","side_delt","triceps","abs","rear_delt","biceps","lats","upper_back","traps","lower_back","quads","hamstrings","glutes","calves"];
     const RADAR_ABBR  = { chest:"CHE", front_delt:"FDL", side_delt:"SDL", triceps:"TRI", abs:"ABS", rear_delt:"RDL", biceps:"BIC", lats:"LAT", upper_back:"UBK", traps:"TRP", lower_back:"LBK", quads:"QAD", hamstrings:"HAM", glutes:"GLT", calves:"CLF" };
     const RADAR_GROUP = { chest:"push", front_delt:"push", side_delt:"push", triceps:"push", abs:"push", rear_delt:"pull", biceps:"pull", lats:"pull", upper_back:"pull", traps:"pull", lower_back:"pull", quads:"legs", hamstrings:"legs", glutes:"legs", calves:"legs" };
-    const RADAR_GCOL  = { push:"#e67e22", pull:"#2980b9", legs:"#27ae60" };
 
     function MuscleRadar({ muscleData }) {
       const cx = 150, cy = 150, R = 100, n = RADAR_ORDER.length;
@@ -675,21 +688,27 @@
       const pts = axes.map(a => a.ptX + "," + a.ptY).join(" ");
       const grid = [0.25,0.5,0.75,1].map(f => RADAR_ORDER.map((m,i) => { const ang=-Math.PI/2+i*(2*Math.PI/n); return (cx+R*f*Math.cos(ang)).toFixed(1)+","+(cy+R*f*Math.sin(ang)).toFixed(1); }).join(" "));
       return (
-        <div style={{background:"#141b2d", border:"1px solid #1e2535", borderRadius:14, padding:"14px 16px 8px", marginBottom:16}}>
-          <div style={{display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:4}}>
-            <div style={{fontSize:12, color:"#8892a4", letterSpacing:1.5, textTransform:"uppercase"}}>Balance</div>
-            <div style={{display:"flex", gap:10}}>
-              <span style={{display:"flex", alignItems:"center", gap:4, fontSize:10, color:"#8892a4"}}><span style={{width:7,height:7,borderRadius:"50%",background:"#e67e22"}}/>Push</span>
-              <span style={{display:"flex", alignItems:"center", gap:4, fontSize:10, color:"#8892a4"}}><span style={{width:7,height:7,borderRadius:"50%",background:"#2980b9"}}/>Pull</span>
-              <span style={{display:"flex", alignItems:"center", gap:4, fontSize:10, color:"#8892a4"}}><span style={{width:7,height:7,borderRadius:"50%",background:"#27ae60"}}/>Legs</span>
+        <div style={{ marginBottom:20, paddingBottom:20, borderBottom:"1px solid #f0f0f0" }}>
+          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8 }}>
+            <div style={{ fontSize:10, color:"#aaaaaa", letterSpacing:"0.1em", textTransform:"uppercase" }}>Balance</div>
+            <div style={{ display:"flex", gap:12 }}>
+              {[["Push","#555555"],["Pull","#888888"],["Legs","#cccccc"]].map(([l,c]) => (
+                <span key={l} style={{ display:"flex", alignItems:"center", gap:4, fontSize:9, color:"#888888", letterSpacing:"0.06em", textTransform:"uppercase" }}>
+                  <span style={{ width:6, height:6, background:c }}/>{l}
+                </span>
+              ))}
             </div>
           </div>
-          <svg viewBox="0 0 300 300" style={{width:"100%", height:"auto", display:"block"}}>
-            {grid.map((g,i) => (<polygon key={i} points={g} fill="none" stroke="#1e2535" strokeWidth="1"/>))}
-            {axes.map((a,i) => (<line key={i} x1={cx} y1={cy} x2={a.axX} y2={a.axY} stroke="#1a2235" strokeWidth="0.8"/>))}
-            <polygon points={pts} fill="rgba(230,126,34,0.16)" stroke="#e67e22" strokeWidth="2" strokeLinejoin="round"/>
-            {axes.map((a,i) => (<circle key={i} cx={a.ptX} cy={a.ptY} r="2.8" fill={RADAR_GCOL[RADAR_GROUP[a.m]]} stroke="#141b2d" strokeWidth="1"/>))}
-            {axes.map((a,i) => (<text key={i} x={a.lbX} y={a.lbY} textAnchor={a.anchor} fill="#6a7689" fontSize="8.5" fontWeight="600">{RADAR_ABBR[a.m]}</text>))}
+          <svg viewBox="0 0 300 300" style={{ width:"100%", height:"auto", display:"block" }}>
+            {grid.map((g,i) => (<polygon key={i} points={g} fill="none" stroke="#f0f0f0" strokeWidth="1"/>))}
+            {axes.map((a,i) => (<line key={i} x1={cx} y1={cy} x2={a.axX} y2={a.axY} stroke="#eeeeee" strokeWidth="0.8"/>))}
+            <polygon points={pts} fill="rgba(17,17,17,0.06)" stroke="#111111" strokeWidth="1.5" strokeLinejoin="round"/>
+            {axes.map((a,i) => {
+              const grp = RADAR_GROUP[a.m];
+              const col = grp==="push"?"#555555":grp==="pull"?"#888888":"#cccccc";
+              return (<circle key={i} cx={a.ptX} cy={a.ptY} r="2.5" fill={col}/>);
+            })}
+            {axes.map((a,i) => (<text key={i} x={a.lbX} y={a.lbY} textAnchor={a.anchor} fill="#aaaaaa" fontSize="8" fontWeight="600" letterSpacing="0.5">{RADAR_ABBR[a.m]}</text>))}
           </svg>
         </div>
       );
@@ -697,33 +716,34 @@
 
     // ─── MUSCLE MODAL ─────────────────────────────────────────────────────────
     function MuscleModal({ muscle, data, onClose }) {
+      const accentColor = data.score >= 80 ? ACCENT : "#111111";
       return (
         <div style={S.modalOverlay} onClick={onClose}>
-          <div style={{...S.modal, borderColor:data.color}} onClick={e=>e.stopPropagation()}>
+          <div style={{...S.modal, borderTopColor: data.score >= 80 ? ACCENT : "#111111"}} onClick={e=>e.stopPropagation()}>
             <div style={S.modalHeader}>
-              <span style={{...S.modalDot, background:data.color}}/>
+              <span style={{...S.modalColorBar, background:data.color}}/>
               <h2 style={S.modalTitle}>{MUSCLE_LABELS[muscle]}</h2>
-              <button style={S.modalClose} onClick={onClose}>✕</button>
+              <button style={S.modalClose} onClick={onClose}>×</button>
             </div>
             <div style={S.modalScore}>
-              <div style={{...S.modalScoreNum, color:data.color}}>{data.score}</div>
+              <div style={{...S.modalScoreNum, color:accentColor}}>{data.score}</div>
               <div style={S.modalScoreLabel}>{data.label}</div>
+              {data.oneRM > 0 && (
+                <div style={{...S.modalRM, marginTop:8}}>Best est. 1RM — <strong style={{color:"#111111"}}>{data.oneRM.toFixed(1)} lb</strong></div>
+              )}
             </div>
-            {data.oneRM > 0 && (
-              <div style={S.modalRM}>Best Est. 1RM: <strong>{data.oneRM.toFixed(1)} lb</strong></div>
-            )}
             {data.contribs.length > 0 ? (
               <div>
                 <div style={S.modalSectionTitle}>Contributing Exercises</div>
                 {data.contribs.map(c => (
                   <div key={c.exercise} style={S.modalContrib}>
                     <span style={S.modalExName}>{c.exercise}</span>
-                    <span style={S.modalExDetail}>{c.setCount ? `${c.setCount} sets · ` : ""}{c.weight}lb×{c.reps} — {c.oneRM.toFixed(0)}lb eff. 1RM{c.factor < 1 ? ` (${Math.round(c.factor*100)}%)` : ""}</span>
+                    <span style={S.modalExDetail}>{c.setCount ? `${c.setCount} sets · ` : ""}{c.weight}lb×{c.reps} — {c.oneRM.toFixed(0)}lb 1RM{c.factor < 1 ? ` (${Math.round(c.factor*100)}%)` : ""}</span>
                   </div>
                 ))}
               </div>
             ) : (
-              <div style={S.modalEmpty}>No exercises logged yet. Hit the gym! 💪</div>
+              <div style={S.modalEmpty}>No exercises logged for this muscle yet.</div>
             )}
           </div>
         </div>
@@ -736,8 +756,6 @@
       const weekDays = Array.from({length:7}, (_,i) => {
         const d = new Date(); d.setDate(d.getDate() - (6-i)); return toDateStr(d);
       });
-
-      // Volume calculations
       const volumeByDay = useMemo(() => {
         const map = {};
         workouts.forEach(w => {
@@ -746,64 +764,93 @@
         });
         return map;
       }, [workouts]);
-
       const allTimeVolume = useMemo(() =>
         workouts.reduce((sum, w) => sum + workoutVolume(w), 0),
       [workouts]);
+
       return (
-        <div style={S.page}>
+        <div>
           <StreakRings streak={streak} workoutDays={workoutDays} restDays={restDays} volumeByDay={volumeByDay}/>
-          <div style={S.streakRow}>
-            <div style={S.statCard}><div style={S.statVal}>{streak.current}</div><div style={S.statLbl}>Streak</div></div>
-            <div style={S.statCard}><div style={S.statVal}>{streak.longest}</div><div style={S.statLbl}>Best</div></div>
-            <div style={S.statCard}><div style={S.statVal}>{workoutDays.size}</div><div style={S.statLbl}>Total Days</div></div>
-          </div>
-          <div style={{...S.statCard, marginBottom:14, flexDirection:"row", display:"flex", alignItems:"center", justifyContent:"space-between", padding:"10px 16px"}}>
-            <div>
-              <div style={{fontSize:10, color:"#8892a4", letterSpacing:0.5, marginBottom:2}}>ALL-TIME VOLUME</div>
-              <div style={{fontSize:22, fontWeight:800, color:"#e67e22"}}>{fmtVolume(allTimeVolume)} <span style={{fontSize:12, color:"#8892a4", fontWeight:400}}>lb lifted</span></div>
+
+          {/* Stat row */}
+          <div style={S.statGridOuter}>
+            <div style={S.statGrid}>
+              <div style={S.statCard}>
+                <div style={S.statVal}>{streak.current}</div>
+                <div style={S.statLbl}>Streak</div>
+              </div>
+              <div style={{...S.statCard}}>
+                <div style={S.statVal}>{streak.longest}</div>
+                <div style={S.statLbl}>Best</div>
+              </div>
+              <div style={{...S.statCard, borderRight:"none"}}>
+                <div style={S.statVal}>{workoutDays.size}</div>
+                <div style={S.statLbl}>Sessions</div>
+              </div>
             </div>
-            <div style={{fontSize:28}}>🏋️</div>
-          </div>
-          <div style={{display:"flex", alignItems:"center", gap:10, marginBottom:14, background:"#141b2d", borderRadius:12, padding:"10px 16px", border:"1px solid #1e2535"}}>
-            <span style={{fontSize:12, color:"#8892a4", letterSpacing:0.5}}>BODYWEIGHT</span>
-            <input
-              type="number" min="80" max="400" step="1"
-              value={bodyweight}
-              onChange={e => onBWChange(e.target.value)}
-              style={{...S.input, width:72, padding:"6px 10px", fontSize:15, fontWeight:700, textAlign:"center"}}
-            />
-            <span style={{fontSize:12, color:"#8892a4"}}>lb</span>
-            <span style={{fontSize:11, color:"#5a6370", marginLeft:"auto"}}>Scores update automatically</span>
           </div>
 
+          {/* Volume + bodyweight */}
+          <div style={{ display:"flex", borderBottom:"1px solid #e0e0e0" }}>
+            <div style={{ flex:1, padding:"14px 20px", borderRight:"1px solid #e0e0e0" }}>
+              <div style={{ fontSize:9, color:"#aaaaaa", letterSpacing:"0.1em", textTransform:"uppercase", marginBottom:4 }}>All-Time Volume</div>
+              <div style={{ fontSize:22, fontWeight:800, color:"#111111" }}>{fmtVolume(allTimeVolume)}<span style={{ fontSize:11, color:"#999999", fontWeight:400, marginLeft:4 }}>lb lifted</span></div>
+            </div>
+            <div style={{ display:"flex", alignItems:"center", gap:8, padding:"14px 16px" }}>
+              <div style={{ fontSize:9, color:"#aaaaaa", letterSpacing:"0.1em", textTransform:"uppercase" }}>BW</div>
+              <input
+                type="number" min="80" max="400" step="1"
+                value={bodyweight}
+                onChange={e => onBWChange(e.target.value)}
+                style={{ width:58, background:"transparent", border:"none", borderBottom:"1px solid #d0d0d0", padding:"4px 0", color:"#111111", fontSize:18, fontWeight:800, textAlign:"center", outline:"none" }}
+              />
+              <div style={{ fontSize:10, color:"#999999" }}>lb</div>
+            </div>
+          </div>
+
+          {/* 7-day week strip */}
           <div style={S.weekRow}>
             {weekDays.map(d => {
               const isToday = d === todayStr;
               const worked = workoutDays.has(d);
               const rested = restDays.has(d);
-              const day = new Date(d+"T12:00:00").toLocaleDateString("en",{weekday:"short"}).slice(0,2);
+              const dark = worked || rested;
+              const day = new Date(d+"T12:00:00").toLocaleDateString("en",{weekday:"short"}).slice(0,2).toUpperCase();
               const vol = volumeByDay[d] || 0;
               return (
-                <div key={d} style={{...S.weekDay, ...(worked?S.weekDayWorked:{}), ...(rested&&!worked?S.weekDayRest:{}), ...(isToday?S.weekDayToday:{})}}>
-                  <span style={S.weekDayLabel}>{day}</span>
-                  <span style={S.weekDayDot}>{worked?"●":rested?"○":"·"}</span>
-                  {vol > 0 && <span style={{display:"block", fontSize:8, color:"#e67e22", marginTop:2, lineHeight:1}}>{fmtVolume(vol)}</span>}
+                <div key={d} style={{
+                  ...S.weekDay,
+                  ...(worked ? S.weekDayWorked : {}),
+                  ...(rested && !worked ? S.weekDayRest : {}),
+                  ...(isToday ? S.weekDayToday : {}),
+                }}>
+                  <span style={{...S.weekDayLabel, ...(dark ? S.weekDayLabelDark : {})}}>{day}</span>
+                  <span style={{...S.weekDayDot, ...(dark ? S.weekDayDotDark : {})}}>
+                    {worked ? "●" : rested ? "○" : "·"}
+                  </span>
+                  {vol > 0 && <span style={{...S.weekDayVol, ...(dark ? S.weekDayVolDark : {})}}>{fmtVolume(vol)}</span>}
                 </div>
               );
             })}
           </div>
+
+          {/* Body map */}
           <div style={S.bodyMapWrapper}>
+            <div style={S.bodyMapLabel}>Tap a muscle for details</div>
             <BodyMap muscleData={muscleData} onMuscleClick={onMuscleClick}/>
           </div>
+
+          {/* Actions */}
           <div style={S.actionRow}>
             <button style={S.btnPrimary} onClick={onLogWorkout}>+ Log Workout</button>
             {!trainedToday && !restToday && <button style={S.btnSecondary} onClick={onMarkRest}>Mark Rest Day</button>}
-            {restToday && <div style={S.restBadge}>Rest Day ✓</div>}
-            {trainedToday && <div style={S.trainedBadge}>Trained Today ✓</div>}
+            {restToday && <div style={S.restBadge}>Rest Day Logged</div>}
+            {trainedToday && <div style={S.trainedBadge}>Trained Today</div>}
           </div>
+
+          {/* Legend */}
           <div style={S.legend}>
-            {[["#c0392b","Beginner"],["#e67e22","Novice"],["#f1c40f","Intermediate"],["#27ae60","Advanced"],["#8e44ad","Elite"]].map(([c,l]) => (
+            {[["#bbbbbb","Beginner"],["#888888","Novice"],["#555555","Intermediate"],["#222222","Advanced"],["#CC0000","Elite"]].map(([c,l]) => (
               <div key={l} style={S.legendItem}>
                 <span style={{...S.legendDot, background:c}}/><span style={S.legendLabel}>{l}</span>
               </div>
@@ -856,13 +903,16 @@
 
       return (
         <div style={S.page}>
-          <h2 style={S.pageTitle}>Log Workout</h2>
-          <div style={S.formCard}>
+          <div style={S.pageTitle}>Log Workout</div>
+          <div style={S.formSection}>
             <div style={S.formGroup}>
               <label style={S.label}>Exercise</label>
-              <select style={S.select} value={exercise} onChange={e=>setExercise(e.target.value)}>
-                {EXERCISES.map(ex => <option key={ex} value={ex}>{ex}</option>)}
-              </select>
+              <div style={{ position:"relative" }}>
+                <select style={S.select} value={exercise} onChange={e=>setExercise(e.target.value)}>
+                  {EXERCISES.map(ex => <option key={ex} value={ex}>{ex}</option>)}
+                </select>
+                <span style={{ position:"absolute", right:0, top:"50%", transform:"translateY(-50%)", color:"#aaaaaa", fontSize:12, pointerEvents:"none" }}>↓</span>
+              </div>
             </div>
             <div style={S.formGroup}>
               <label style={S.label}>Date</label>
@@ -870,54 +920,48 @@
             </div>
 
             {isCardio ? (
-              <div style={{background:"#0f1d2e", borderRadius:10, padding:"14px 16px", marginBottom:14, border:"1px solid #1e2535"}}>
-                <div style={{fontSize:13, color:"#8892a4", lineHeight:1.6}}>
-                  🏃 Cardio session — counts toward your streak but doesn't affect muscle scores.
-                  Add any notes below (duration, distance, etc.)
+              <div style={{ padding:"14px 0", marginBottom:14, borderTop:"1px solid #f0f0f0", borderBottom:"1px solid #f0f0f0" }}>
+                <div style={{ fontSize:12, color:"#888888", lineHeight:1.7, letterSpacing:"0.02em" }}>
+                  Cardio session — counts toward your streak. Notes below for duration, distance, etc.
                 </div>
               </div>
             ) : (
               <>
-                {/* Sets table header */}
-                <div style={{display:"flex", gap:8, marginBottom:6, paddingBottom:6, borderBottom:"1px solid #1e2535"}}>
-                  <div style={{...S.label, flex:"0 0 28px", marginBottom:0}}>#</div>
+                <div style={{ display:"flex", gap:8, marginBottom:8, paddingBottom:8, borderBottom:"1px solid #f0f0f0" }}>
+                  <div style={{...S.label, flex:"0 0 24px", marginBottom:0}}>#</div>
                   <div style={{...S.label, flex:1, marginBottom:0}}>{isDumbbell ? "WT / HAND" : "WEIGHT (lb)"}</div>
                   <div style={{...S.label, flex:1, marginBottom:0}}>REPS</div>
-                  <div style={{...S.label, flex:"0 0 44px", marginBottom:0, textAlign:"right"}}>1RM</div>
+                  <div style={{...S.label, flex:"0 0 40px", marginBottom:0, textAlign:"right"}}>1RM</div>
                 </div>
-
-                {/* Set rows */}
                 {sets.map((s, i) => {
                   const w = parseFloat(s.weight) * (isDumbbell ? 2 : 1);
                   const rm = s.weight && s.reps ? calc1RM(w, parseInt(s.reps)) : null;
                   return (
-                    <div key={i} style={{display:"flex", gap:8, alignItems:"center", marginBottom:8}}>
-                      <div style={{flex:"0 0 28px", textAlign:"center", fontSize:12, color:"#5a6370", fontWeight:700}}>{i+1}</div>
-                      <input style={{...S.input, flex:1, padding:"9px 10px"}} type="number" value={s.weight}
+                    <div key={i} style={{ display:"flex", gap:8, alignItems:"center", marginBottom:10 }}>
+                      <div style={{ flex:"0 0 24px", textAlign:"center", fontSize:11, color:"#bbbbbb", fontWeight:700 }}>{i+1}</div>
+                      <input style={{...S.input, flex:1, padding:"8px 0"}} type="number" value={s.weight}
                         onChange={e=>updateSet(i,"weight",e.target.value)} placeholder="0" min="0" step="2.5"/>
-                      <input style={{...S.input, flex:1, padding:"9px 10px"}} type="number" value={s.reps}
+                      <input style={{...S.input, flex:1, padding:"8px 0"}} type="number" value={s.reps}
                         onChange={e=>updateSet(i,"reps",e.target.value)} placeholder="0" min="1" max="50"/>
-                      <div style={{flex:"0 0 44px", textAlign:"right"}}>
+                      <div style={{ flex:"0 0 40px", textAlign:"right" }}>
                         {rm ? (
-                          <span style={{fontSize:11, color:"#e67e22", fontWeight:700}}>{rm.toFixed(0)}</span>
+                          <span style={{ fontSize:11, color:"#111111", fontWeight:700 }}>{rm.toFixed(0)}</span>
                         ) : sets.length > 1 ? (
-                          <button onClick={()=>removeSet(i)} style={{background:"none",border:"none",color:"#5a6370",fontSize:18,cursor:"pointer",padding:0,lineHeight:1}}>×</button>
+                          <button onClick={()=>removeSet(i)} style={{ background:"none",border:"none",color:"#cccccc",fontSize:18,cursor:"pointer",padding:0,lineHeight:1 }}>×</button>
                         ) : null}
                       </div>
                     </div>
                   );
                 })}
-
-                <div style={{display:"flex", justifyContent:"space-between", alignItems:"center", margin:"4px 0 10px"}}>
-                  <span style={{fontSize:11, color:"#5a6370"}}>
-                    {bestRM > 0 ? <>Best est. 1RM: <strong style={{color:"#e67e22"}}>{bestRM.toFixed(0)} lb</strong></> : "Numbers show est. 1RM per set"}
+                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginTop:4, marginBottom:16, paddingTop:8, borderTop:"1px solid #f0f0f0" }}>
+                  <span style={{ fontSize:11, color:"#aaaaaa" }}>
+                    {bestRM > 0 ? <>Best 1RM — <strong style={{ color:"#111111" }}>{bestRM.toFixed(0)} lb</strong></> : "Est. 1RM shown per set"}
                   </span>
-                  <button onClick={addSet} style={{...S.btnSecondary, flex:"none", padding:"7px 14px", fontSize:13}}>+ Set</button>
+                  <button onClick={addSet} style={S.btnAddSet}>+ Set</button>
                 </div>
-
                 {isDumbbell && (
-                  <div style={{fontSize:11, color:"#5a8cb0", background:"#0f1d2e", borderRadius:8, padding:"7px 12px", marginBottom:14}}>
-                    Per hand — 1RM scored as total load (×2)
+                  <div style={{ fontSize:11, color:"#888888", padding:"8px 0", marginBottom:14, borderTop:"1px solid #f0f0f0" }}>
+                    Per hand — scored as total load (×2)
                   </div>
                 )}
               </>
@@ -928,23 +972,28 @@
               <input style={S.input} type="text" value={notes} onChange={e=>setNotes(e.target.value)} placeholder="How did it feel?"/>
             </div>
 
-            <button style={{...S.btnPrimary, width:"100%", ...(flash?S.btnFlash:{})}} onClick={handleSave}>
-              {flash ? "✓ Saved!" : "Save Exercise"}
+            <button
+              style={{ ...S.btnPrimary, width:"100%", padding:"15px 0", ...(flash ? S.btnFlash : {}) }}
+              onClick={handleSave}
+            >
+              {flash ? "Saved" : "Save Exercise"}
             </button>
           </div>
 
           {savedExercises.length > 0 && (
-            <div>
+            <div style={S.formSection}>
               <div style={S.savedTitle}>This Session</div>
               {savedExercises.map((ex, i) => (
-                <div key={i} style={{...S.savedItem, flexDirection:"column", alignItems:"flex-start", gap:3}}>
+                <div key={i} style={S.savedItem}>
                   <span style={S.savedEx}>{ex.exercise}</span>
-                  <span style={{fontSize:12, color:"#8892a4"}}>
-                    {ex.cardio ? "🏃 Cardio" : ex.sets ? ex.sets.map(s => `${s.weight}×${s.reps}`).join("  ·  ") : ""}
+                  <span style={S.savedDetail}>
+                    {ex.cardio ? "Cardio" : ex.sets ? ex.sets.map(s => `${s.weight}×${s.reps}`).join("  ·  ") : ""}
                   </span>
                 </div>
               ))}
-              <button style={{...S.btnPrimary, marginTop:16}} onClick={onDone}>Done — View Body Map</button>
+              <button style={{ ...S.btnPrimary, width:"100%", padding:"14px 0", marginTop:16 }} onClick={onDone}>
+                Done — View Body Map
+              </button>
             </div>
           )}
         </div>
@@ -988,7 +1037,7 @@
 
       return (
         <div style={S.page}>
-          <h2 style={S.pageTitle}>Progress</h2>
+          <div style={S.pageTitle}>Progress</div>
           <div style={S.tabRow}>
             {["muscles","history","calendar","data"].map(v => (
               <button key={v} style={{...S.tabBtn, ...(view===v?S.tabBtnActive:{})}} onClick={()=>setView(v)}>
@@ -996,6 +1045,7 @@
               </button>
             ))}
           </div>
+
           {view === "muscles" && (
             <div>
               <MuscleRadar muscleData={muscleData}/>
@@ -1018,72 +1068,66 @@
               ))}
             </div>
           )}
+
           {view === "history" && (
             <div>
-              {recentWorkouts.length === 0 && <div style={S.emptyState}>No workouts yet. Time to lift! 🏋️</div>}
+              {recentWorkouts.length === 0 && <div style={S.emptyState}>No workouts logged yet.</div>}
               {recentWorkouts.map((w,i) => {
                 const allSets = w.sets ? w.sets : [{weight:w.weight, reps:w.reps}];
-                const summary = w.cardio ? "🏃 Cardio" : allSets.map(s => `${s.weight}×${s.reps}`).join("  ·  ");
+                const summary = w.cardio ? "Cardio" : allSets.map(s => `${s.weight}×${s.reps}`).join("  ·  ");
                 const isEditing = editingId === w.id;
                 return (
-                  <div key={w.id||i} style={{...S.historyItem, ...(isEditing?{background:"#141b2d", borderRadius:12, padding:"14px 14px", margin:"0 -14px 2px", borderBottom:"none"}:{})}}>
+                  <div key={w.id||i} style={{ ...S.historyItem, ...(isEditing?{background:"#fafafa",padding:"14px 12px",margin:"0 -12px 2px",borderBottom:"none"}:{}) }}>
                     {!isEditing ? (
                       <>
-                        <div style={{display:"flex", justifyContent:"space-between", alignItems:"flex-start"}}>
+                        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start" }}>
                           <div>
                             <div style={S.historyDate}>{w.date}</div>
                             <div style={S.historyEx}>{w.exercise}</div>
                             <div style={S.historyDetail}>
-                      {summary}
-                      {!w.cardio && workoutVolume(w) > 0 && (
-                        <span style={{marginLeft:8, fontSize:11, color:"#5a6370"}}>· {fmtVolume(workoutVolume(w))} lb</span>
-                      )}
-                    </div>
+                              {summary}
+                              {!w.cardio && workoutVolume(w) > 0 && (
+                                <span style={{ marginLeft:8, fontSize:10, color:"#cccccc" }}>· {fmtVolume(workoutVolume(w))} lb</span>
+                              )}
+                            </div>
                             {w.notes && <div style={S.historyNotes}>{w.notes}</div>}
                           </div>
-                          <button
-                            onClick={()=>startEdit(w)}
-                            style={{background:"none", border:"1px solid #2a3450", borderRadius:8, color:"#8892a4", fontSize:12, padding:"5px 10px", cursor:"pointer", flexShrink:0, marginLeft:10, marginTop:2}}
-                          >Edit</button>
+                          <button onClick={()=>startEdit(w)} style={S.btnInlineEdit}>Edit</button>
                         </div>
                       </>
                     ) : (
                       <>
-                        <div style={{fontSize:11, color:"#8892a4", marginBottom:6, letterSpacing:1}}>{w.exercise}</div>
-                        {/* Date */}
-                        <div style={{marginBottom:10}}>
+                        <div style={{ fontSize:10, color:"#aaaaaa", marginBottom:8, letterSpacing:"0.06em", textTransform:"uppercase" }}>{w.exercise}</div>
+                        <div style={{ marginBottom:12 }}>
                           <label style={S.label}>Date</label>
                           <input style={S.input} type="date" value={editDate} onChange={e=>setEditDate(e.target.value)}/>
                         </div>
-                        {/* Sets */}
-                        <div style={{display:"flex", gap:8, marginBottom:6, paddingBottom:6, borderBottom:"1px solid #1e2535"}}>
-                          <div style={{...S.label, flex:"0 0 24px", marginBottom:0}}>#</div>
+                        <div style={{ display:"flex", gap:8, marginBottom:8, paddingBottom:6, borderBottom:"1px solid #f0f0f0" }}>
+                          <div style={{...S.label, flex:"0 0 20px", marginBottom:0}}>#</div>
                           <div style={{...S.label, flex:1, marginBottom:0}}>WT (lb)</div>
                           <div style={{...S.label, flex:1, marginBottom:0}}>REPS</div>
-                          <div style={{width:28}}/>
+                          <div style={{ width:24 }}/>
                         </div>
                         {editSets.map((s,si) => (
-                          <div key={si} style={{display:"flex", gap:8, alignItems:"center", marginBottom:8}}>
-                            <div style={{flex:"0 0 24px", textAlign:"center", fontSize:11, color:"#5a6370", fontWeight:700}}>{si+1}</div>
-                            <input style={{...S.input, flex:1, padding:"8px 10px"}} type="number"
+                          <div key={si} style={{ display:"flex", gap:8, alignItems:"center", marginBottom:8 }}>
+                            <div style={{ flex:"0 0 20px", textAlign:"center", fontSize:10, color:"#bbbbbb", fontWeight:700 }}>{si+1}</div>
+                            <input style={{...S.input, flex:1, padding:"8px 0"}} type="number"
                               value={s.weight} onChange={e=>updateEditSet(si,"weight",e.target.value)} placeholder="0" min="0" step="2.5"/>
-                            <input style={{...S.input, flex:1, padding:"8px 10px"}} type="number"
+                            <input style={{...S.input, flex:1, padding:"8px 0"}} type="number"
                               value={s.reps} onChange={e=>updateEditSet(si,"reps",e.target.value)} placeholder="0" min="1" max="50"/>
                             <button onClick={()=>removeEditSet(si)}
-                              style={{width:28, background:"none", border:"none", color:"#5a6370", fontSize:18, cursor:"pointer", padding:0, lineHeight:1, display:editSets.length>1?"block":"none"}}>×</button>
+                              style={{ width:24, background:"none", border:"none", color:"#cccccc", fontSize:16, cursor:"pointer", padding:0, display:editSets.length>1?"block":"none" }}>×</button>
                           </div>
                         ))}
-                        <button onClick={addEditSet} style={{...S.btnSecondary, padding:"6px 12px", fontSize:12, marginBottom:10}}>+ Set</button>
-                        {/* Notes */}
-                        <div style={{marginBottom:12}}>
+                        <button onClick={addEditSet} style={{...S.btnAddSet, marginBottom:12}}>+ Set</button>
+                        <div style={{ marginBottom:14 }}>
                           <label style={S.label}>Notes</label>
                           <input style={S.input} type="text" value={editNotes} onChange={e=>setEditNotes(e.target.value)} placeholder="How did it feel?"/>
                         </div>
-                        {/* Actions */}
-                        <div style={{display:"flex", gap:8}}>
-                          <button onClick={()=>saveEdit(w)} style={{...S.btnPrimary, flex:1, padding:"10px 0", fontSize:14}}>Save</button>
-                          <button onClick={cancelEdit} style={{...S.btnSecondary, flex:1, padding:"10px 0", fontSize:14}}>Cancel</button>
-                          <button onClick={()=>{if(confirm("Delete this entry?"))onDeleteWorkout(w.id);}} style={{background:"none", border:"1px solid #c0392b", borderRadius:10, color:"#c0392b", padding:"10px 14px", fontSize:14, cursor:"pointer"}}>Delete</button>
+                        <div style={{ display:"flex", gap:8 }}>
+                          <button onClick={()=>saveEdit(w)} style={{...S.btnPrimary, flex:1, padding:"11px 0"}}>Save</button>
+                          <button onClick={cancelEdit} style={{...S.btnSecondary, flex:1, padding:"11px 0", border:"1px solid #e0e0e0"}}>Cancel</button>
+                          <button onClick={()=>{if(confirm("Delete this entry?"))onDeleteWorkout(w.id);}} style={S.btnInlineDelete}>Delete</button>
                         </div>
                       </>
                     )}
@@ -1092,6 +1136,7 @@
               })}
             </div>
           )}
+
           {view === "calendar" && (
             <div>
               <div style={S.calGrid}>
@@ -1106,51 +1151,46 @@
                 })}
               </div>
               <div style={S.calLegend}>
-                <span style={S.calLegendItem}><span style={{...S.calLegendDot, background:"#27ae60"}}/>Workout</span>
-                <span style={S.calLegendItem}><span style={{...S.calLegendDot, background:"#2980b9"}}/>Rest</span>
-                <span style={S.calLegendItem}><span style={{...S.calLegendDot, border:"1px solid #f1c40f"}}/>Today</span>
+                <span style={S.calLegendItem}><span style={{...S.calLegendDot, background:"#111111"}}/>Workout</span>
+                <span style={S.calLegendItem}><span style={{...S.calLegendDot, background:"#777777"}}/>Rest</span>
+                <span style={S.calLegendItem}><span style={{...S.calLegendDot, border:"2px solid "+ACCENT}}/>Today</span>
               </div>
             </div>
           )}
 
           {view === "data" && (
             <div>
-              {/* Export */}
-              <div style={{background:"#141b2d", borderRadius:14, padding:20, border:"1px solid #1e2535", marginBottom:14}}>
-                <div style={{fontSize:15, fontWeight:700, marginBottom:6}}>Export Data</div>
-                <div style={{fontSize:13, color:"#8892a4", marginBottom:16, lineHeight:1.5}}>
-                  Download all your workouts, rest days, streak, and bodyweight as a backup file. Do this before redeploying a new version.
+              <div style={{ border:"1px solid #e0e0e0", padding:20, marginBottom:1 }}>
+                <div style={{ fontSize:13, fontWeight:700, marginBottom:4, letterSpacing:"0.02em" }}>Export Data</div>
+                <div style={{ fontSize:12, color:"#888888", marginBottom:16, lineHeight:1.6 }}>
+                  Download all workouts, rest days, and bodyweight as a backup file.
                 </div>
-                <button style={{...S.btnPrimary, width:"100%"}} onClick={onExport}>
-                  ↓ Download Backup
+                <button style={{...S.btnPrimary, width:"100%", padding:"13px 0"}} onClick={onExport}>
+                  Download Backup
                 </button>
               </div>
-
-              {/* Import */}
-              <div style={{background:"#141b2d", borderRadius:14, padding:20, border:"1px solid #1e2535", marginBottom:14}}>
-                <div style={{fontSize:15, fontWeight:700, marginBottom:6}}>Import Data</div>
-                <div style={{fontSize:13, color:"#8892a4", marginBottom:16, lineHeight:1.5}}>
-                  Restore from a backup file. This will overwrite your current data — export first if you want to keep it.
+              <div style={{ border:"1px solid #e0e0e0", padding:20, marginBottom:1 }}>
+                <div style={{ fontSize:13, fontWeight:700, marginBottom:4, letterSpacing:"0.02em" }}>Import Data</div>
+                <div style={{ fontSize:12, color:"#888888", marginBottom:16, lineHeight:1.6 }}>
+                  Restore from a backup file. This overwrites current data.
                 </div>
-                <label style={{...S.btnSecondary, display:"block", textAlign:"center", cursor:"pointer", padding:"13px 16px", borderRadius:10}}>
-                  ↑ Choose Backup File
+                <label style={{...S.btnSecondary, display:"block", textAlign:"center", cursor:"pointer", padding:"13px 16px", border:"1px solid #e0e0e0" }}>
+                  Choose Backup File
                   <input type="file" accept=".json" onChange={onImport} style={{display:"none"}}/>
                 </label>
               </div>
-
-              {/* Stats summary */}
-              <div style={{background:"#141b2d", borderRadius:14, padding:20, border:"1px solid #1e2535"}}>
-                <div style={{fontSize:15, fontWeight:700, marginBottom:14}}>Data Summary</div>
+              <div style={{ border:"1px solid #e0e0e0", padding:20 }}>
+                <div style={{ fontSize:13, fontWeight:700, marginBottom:16, letterSpacing:"0.02em" }}>Data Summary</div>
                 {[
-                  ["Total exercises logged", workouts.length],
-                  ["Total volume lifted", fmtVolume(workouts.reduce((s,w)=>s+workoutVolume(w),0)) + " lb"],
-                  ["Unique workout days", workoutDays.size],
-                  ["Rest days marked", restDays.size],
+                  ["Exercises logged", workouts.length],
+                  ["Volume lifted", fmtVolume(workouts.reduce((s,w)=>s+workoutVolume(w),0)) + " lb"],
+                  ["Workout days", workoutDays.size],
+                  ["Rest days", restDays.size],
                   ["Unique exercises", new Set(workouts.map(w=>w.exercise)).size],
                 ].map(([label, val]) => (
-                  <div key={label} style={{display:"flex", justifyContent:"space-between", padding:"8px 0", borderBottom:"1px solid #1e2535"}}>
-                    <span style={{fontSize:13, color:"#8892a4"}}>{label}</span>
-                    <span style={{fontSize:14, fontWeight:700, color:"#e8eaf6"}}>{val}</span>
+                  <div key={label} style={{ display:"flex", justifyContent:"space-between", padding:"10px 0", borderBottom:"1px solid #f5f5f5" }}>
+                    <span style={{ fontSize:12, color:"#888888" }}>{label}</span>
+                    <span style={{ fontSize:13, fontWeight:700, color:"#111111" }}>{val}</span>
                   </div>
                 ))}
               </div>
@@ -1169,7 +1209,6 @@
       const [modalOpen, setModalOpen] = useState(false);
       const [bodyweight, setBodyweight] = useState(() => storage.get(DB_KEY_BW, 158));
       useEffect(() => { storage.set(DB_KEY_BW, bodyweight); }, [bodyweight]);
-
       useEffect(() => { storage.set(DB_KEY_WORKOUTS, workouts); }, [workouts]);
       useEffect(() => { storage.set(DB_KEY_REST_DAYS, [...restDays]); }, [restDays]);
 
@@ -1178,25 +1217,16 @@
       const deleteWorkout = useCallback((id) => setWorkouts(prev => prev.filter(w => w.id !== id)), []);
 
       const exportData = useCallback(() => {
-        const data = {
-          version: 1,
-          exportedAt: new Date().toISOString(),
-          workouts,
-          restDays: [...restDays],
-          bodyweight,
-        };
+        const data = { version:1, exportedAt:new Date().toISOString(), workouts, restDays:[...restDays], bodyweight };
         const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
-        a.download = `ironform-backup-${today()}.json`;
-        a.click();
+        a.href = url; a.download = `ironform-backup-${today()}.json`; a.click();
         URL.revokeObjectURL(url);
       }, [workouts, restDays, bodyweight]);
 
       const importData = useCallback((e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+        const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
@@ -1205,24 +1235,20 @@
             if (data.restDays) setRestDays(new Set(data.restDays));
             if (data.bodyweight) setBodyweight(data.bodyweight);
             alert("Data imported successfully!");
-          } catch {
-            alert("Invalid backup file. Please use a file exported from IRONFORM.");
-          }
+          } catch { alert("Invalid backup file."); }
         };
-        reader.readAsText(file);
-        e.target.value = "";
+        reader.readAsText(file); e.target.value = "";
       }, []);
+
       const markRestDay = useCallback((d) => setRestDays(prev => { const n=new Set(prev); n.add(d); return n; }), []);
 
       const muscleData = useMemo(() => {
         const best = {}, contrib = {};
-        // Track which SL exercise keys the user has actually logged
         const loggedSlKeys = new Set();
         workouts.forEach(w => {
-          const map = EXERCISE_MAP[w.exercise]; if (!map || map.cardio) return; // skip cardio
+          const map = EXERCISE_MAP[w.exercise]; if (!map || map.cardio) return;
           if (map.sl) loggedSlKeys.add(map.sl);
           const allSets = w.sets ? w.sets : [{weight: w.weight, reps: w.reps}];
-          // Dumbbell exercises: user logs per-hand weight, double for total load scoring
           const weightMultiplier = map.dumbbell ? 2 : 1;
           const rawRM = allSets.reduce((max, s) => {
             const r = calc1RM(parseFloat(s.weight) * weightMultiplier, parseInt(s.reps));
@@ -1264,36 +1290,34 @@
         <div style={S.app}>
           <header style={S.header}>
             <div style={S.logo}>
-              <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style={{flexShrink:0}}>
-                <rect x="3" y="1" width="8" height="5" rx="1.5" fill="#e67e22"/>
-                <rect x="21" y="1" width="8" height="5" rx="1.5" fill="#e67e22"/>
-                <rect x="11" y="2.5" width="10" height="2.5" rx="1" fill="#e67e22"/>
-                <rect x="14" y="6.5" width="4" height="19" rx="1" fill="#e8eaf6"/>
-                <rect x="11" y="29" width="10" height="2.5" rx="1" fill="#e67e22"/>
-                <rect x="3" y="26" width="8" height="5" rx="1.5" fill="#e67e22"/>
-                <rect x="21" y="26" width="8" height="5" rx="1.5" fill="#e67e22"/>
-              </svg>
               <span style={S.logoText}>IRONFORM</span>
+              <span style={S.logoSub}>Strength Tracker</span>
             </div>
             <div style={S.streakBadge}>
-              <span style={S.streakFire}>🔥</span>
               <span style={S.streakNum}>{streak.current}</span>
+              <span style={S.streakLabel}>day streak</span>
             </div>
           </header>
 
           <main style={S.main}>
             {tab === "dashboard" && (
-              <Dashboard muscleData={muscleData} streak={streak} trainedToday={trainedToday} restToday={restToday}
+              <Dashboard
+                muscleData={muscleData} streak={streak} trainedToday={trainedToday} restToday={restToday}
                 workoutDays={workoutDays} restDays={restDays} onMarkRest={()=>markRestDay(todayStr)}
                 onMuscleClick={(m)=>{setSelectedMuscle(m);setModalOpen(true);}} onLogWorkout={()=>setTab("log")}
-                bodyweight={bodyweight} onBWChange={(v)=>setBodyweight(v)} workouts={workouts}/>
+                bodyweight={bodyweight} onBWChange={(v)=>setBodyweight(v)} workouts={workouts}
+              />
             )}
             {tab === "log" && <LogWorkout onAdd={addWorkout} onDone={()=>setTab("dashboard")}/>}
             {tab === "progress" && <Progress muscleData={muscleData} workouts={workouts} workoutDays={workoutDays} restDays={restDays} onEditWorkout={editWorkout} onDeleteWorkout={deleteWorkout} onExport={exportData} onImport={importData}/>}
           </main>
 
           <nav style={S.nav}>
-            {[{id:"dashboard",icon:"◉",label:"Body"},{id:"log",icon:"✚",label:"Log"},{id:"progress",icon:"▲",label:"Progress"}].map(t => (
+            {[
+              {id:"dashboard", icon:"◉", label:"Body"},
+              {id:"log",       icon:"✚", label:"Log"},
+              {id:"progress",  icon:"▲", label:"Progress"},
+            ].map(t => (
               <button key={t.id} style={{...S.navBtn, ...(tab===t.id?S.navBtnActive:{})}} onClick={()=>setTab(t.id)}>
                 <span style={S.navIcon}>{t.icon}</span>
                 <span style={S.navLabel}>{t.label}</span>
