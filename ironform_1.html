@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="IRONFORM" />
-  <meta name="theme-color" content="#1a1035" />
+  <meta name="theme-color" content="#0a0f1e" />
   <title>IRONFORM</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,16 +16,16 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
     html, body, #root {
       height: 100%;
-      background: linear-gradient(135deg, #1a1035 0%, #0d1f3c 40%, #0a2640 70%, #0e1a3a 100%);
+      background: linear-gradient(135deg, #0a0f1e 0%, #0c1a30 40%, #081520 70%, #090e1a 100%);
       background-attachment: fixed;
     }
-    body { overscroll-behavior: none; color: #f0f4ff; font-family: 'Inter', 'Helvetica Neue', sans-serif; }
+    body { overscroll-behavior: none; color: #e2e8f0; font-family: 'Inter', 'Helvetica Neue', sans-serif; }
     input[type=number]::-webkit-inner-spin-button { opacity: 0.3; }
     input[type=date]::-webkit-calendar-picker-indicator { opacity: 0.4; filter: invert(1); }
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
-    select option { background: #1a1035; color: #f0f4ff; }
+    select option { background: #0a0f1e; color: #e2e8f0; }
 
     /* Glass card base class */
     .glass {
@@ -67,10 +67,10 @@
 </head>
 <body>
   <div id="root"></div>
-  <div id="loaderr" style="display:none;position:fixed;inset:0;background:#1a1035;color:#f0f4ff;font-family:'Inter',sans-serif;padding:40px 24px;font-size:15px;line-height:1.6;">
+  <div id="loaderr" style="display:none;position:fixed;inset:0;background:#0a0f1e;color:#e2e8f0;font-family:'Inter',sans-serif;padding:40px 24px;font-size:15px;line-height:1.6;">
     <div style="font-size:22px;font-weight:800;margin-bottom:12px;">IRONFORM failed to load</div>
-    <div style="color:rgba(240,244,255,0.6);margin-bottom:16px;">A required script could not be fetched. Your data is safe.</div>
-    <div style="color:rgba(240,244,255,0.4);">Try refreshing or check your connection.</div>
+    <div style="color:rgba(226,232,240,0.6);margin-bottom:16px;">A required script could not be fetched. Your data is safe.</div>
+    <div style="color:rgba(226,232,240,0.4);">Try refreshing or check your connection.</div>
   </div>
   <script>
     setTimeout(function() {
@@ -216,12 +216,12 @@
 
     // Vibrant glass-safe neon tones for dark background
     function scoreColor(score) {
-      if (score === 0)  return "rgba(255,255,255,0.18)";
-      if (score <= 20)  return "#ff6b8a";
-      if (score <= 40)  return "#ff9f4a";
-      if (score <= 60)  return "#f7d44c";
-      if (score <= 80)  return "#4ade80";
-      return "#a78bfa";
+      if (score === 0)  return "rgba(255,255,255,0.12)";
+      if (score <= 20)  return "#1c3d6e";
+      if (score <= 40)  return "#1a7ab8";
+      if (score <= 60)  return "#00a8d4";
+      if (score <= 80)  return "#ff4d00";
+      return "#00d4ff";
     }
     function scoreLabel(score) {
       if (score === 0)  return "Untrained";
@@ -268,14 +268,14 @@
       card:   { background:"rgba(255,255,255,0.07)", backdropFilter:"blur(24px)", WebkitBackdropFilter:"blur(24px)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:20 },
       cardSm: { background:"rgba(255,255,255,0.06)", backdropFilter:"blur(16px)", WebkitBackdropFilter:"blur(16px)", border:"1px solid rgba(255,255,255,0.10)", borderRadius:14 },
       inset:  { background:"rgba(0,0,0,0.20)",       backdropFilter:"blur(12px)", WebkitBackdropFilter:"blur(12px)", border:"1px solid rgba(255,255,255,0.06)", borderRadius:12 },
-      nav:    { background:"rgba(15,10,40,0.70)",    backdropFilter:"blur(32px)", WebkitBackdropFilter:"blur(32px)", borderTop:"1px solid rgba(255,255,255,0.10)" },
-      header: { background:"rgba(15,10,40,0.60)",    backdropFilter:"blur(24px)", WebkitBackdropFilter:"blur(24px)", borderBottom:"1px solid rgba(255,255,255,0.10)" },
+      nav:    { background:"rgba(5,10,20,0.75)",     backdropFilter:"blur(32px)", WebkitBackdropFilter:"blur(32px)", borderTop:"1px solid rgba(0,212,255,0.12)" },
+      header: { background:"rgba(5,10,20,0.65)",     backdropFilter:"blur(24px)", WebkitBackdropFilter:"blur(24px)", borderBottom:"1px solid rgba(0,212,255,0.12)" },
       modal:  { background:"rgba(15,12,45,0.80)",    backdropFilter:"blur(40px)", WebkitBackdropFilter:"blur(40px)", border:"1px solid rgba(255,255,255,0.15)" },
     };
-    const ACCENT  = "#a78bfa";  // violet
-    const ACCENT2 = "#38bdf8";  // sky blue
-    const TEXT    = "#f0f4ff";
-    const TEXT2   = "rgba(240,244,255,0.55)";
+    const ACCENT  = "#00d4ff";  // electric cyan
+    const ACCENT2 = "#ff4d00";  // hot orange
+    const TEXT    = "#e2e8f0";
+    const TEXT2   = "rgba(226,232,240,0.55)";
     const GLOW    = (col) => `0 0 20px ${col}40, 0 0 40px ${col}20`;
 
     // ─── STYLES ──────────────────────────────────────────────────────────────
@@ -291,8 +291,8 @@
       },
       logo: { display:"flex", alignItems:"center", gap:10 },
       logoMark: { width:34, height:34, borderRadius:10, ...GLASS.cardSm, display:"flex", alignItems:"center", justifyContent:"center", fontSize:17, flexShrink:0 },
-      logoText: { fontSize:18, fontWeight:800, letterSpacing:"0.04em", background:"linear-gradient(90deg, #a78bfa, #38bdf8)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" },
-      streakBadge: { ...GLASS.cardSm, borderRadius:24, padding:"6px 14px", display:"flex", alignItems:"center", gap:6, border:"1px solid rgba(167,139,250,0.3)" },
+      logoText: { fontSize:18, fontWeight:800, letterSpacing:"0.04em", background:"linear-gradient(90deg, #00d4ff, #ff4d00)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" },
+      streakBadge: { ...GLASS.cardSm, borderRadius:24, padding:"6px 14px", display:"flex", alignItems:"center", gap:6, border:"1px solid rgba(0,212,255,0.3)" },
       streakNum: { fontSize:17, fontWeight:800, color:ACCENT },
 
       main: { flex:1, overflowY:"auto", paddingBottom:88 },
@@ -301,7 +301,7 @@
 
       statRow: { display:"flex", gap:10, marginBottom:16 },
       statCard: { flex:1, ...GLASS.card, padding:"18px 12px", textAlign:"center" },
-      statVal: { fontSize:32, fontWeight:900, background:"linear-gradient(135deg, #a78bfa, #38bdf8)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", lineHeight:1 },
+      statVal: { fontSize:32, fontWeight:900, background:"linear-gradient(135deg, #00d4ff, #ff4d00)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", lineHeight:1 },
       statLbl: { fontSize:9, color:TEXT2, marginTop:6, letterSpacing:"0.1em", textTransform:"uppercase" },
 
       infoRow: { display:"flex", gap:10, marginBottom:16 },
@@ -309,19 +309,19 @@
 
       weekRow: { display:"flex", gap:6, marginBottom:16 },
       weekDay: { flex:1, ...GLASS.cardSm, padding:"10px 3px", textAlign:"center" },
-      weekDayWorked: { border:"1px solid rgba(167,139,250,0.4)", boxShadow:GLOW(ACCENT) },
+      weekDayWorked: { border:"1px solid rgba(0,212,255,0.4)", boxShadow:GLOW(ACCENT) },
       weekDayRest:   { border:"1px solid rgba(56,189,248,0.3)" },
       weekDayToday:  { border:"1px solid rgba(255,255,255,0.3)" },
       weekDayLabel: { display:"block", fontSize:8, color:TEXT2, letterSpacing:"0.06em", textTransform:"uppercase" },
       weekDayDot: { display:"block", fontSize:9, marginTop:3 },
       weekDayVol: { display:"block", fontSize:8, color:TEXT2, marginTop:1 },
 
-      bodyMapWrapper: { ...GLASS.card, padding:"20px 10px 16px", marginBottom:16, display:"flex", flexDirection:"column", alignItems:"center", border:"1px solid rgba(167,139,250,0.2)" },
+      bodyMapWrapper: { ...GLASS.card, padding:"20px 10px 16px", marginBottom:16, display:"flex", flexDirection:"column", alignItems:"center", border:"1px solid rgba(0,212,255,0.2)" },
       bodyMapLabel: { fontSize:9, color:TEXT2, letterSpacing:"0.1em", textTransform:"uppercase", marginBottom:14 },
       bodySvg: { width:"100%", maxWidth:340, height:"auto" },
 
       actionRow: { display:"flex", gap:10, marginBottom:14 },
-      btnPrimary: { flex:1, background:"linear-gradient(135deg, #7c3aed, #4f46e5)", color:"#fff", border:"none", borderRadius:14, padding:"14px 0", fontSize:13, fontWeight:700, cursor:"pointer", letterSpacing:"0.04em", boxShadow:`0 4px 16px rgba(124,58,237,0.35)` },
+      btnPrimary: { flex:1, background:"linear-gradient(135deg, #00a8d4, #ff4d00)", color:"#fff", border:"none", borderRadius:14, padding:"14px 0", fontSize:13, fontWeight:700, cursor:"pointer", letterSpacing:"0.04em", boxShadow:`0 4px 16px rgba(0,212,255,0.3)` },
       btnSecondary: { flex:1, ...GLASS.cardSm, color:TEXT2, border:"1px solid rgba(255,255,255,0.12)", borderRadius:14, padding:"14px 0", fontSize:12, fontWeight:600, cursor:"pointer" },
       btnFlash: { background:"linear-gradient(135deg, #16a34a, #059669)", boxShadow:`0 4px 16px rgba(22,163,74,0.4)` },
       statusBadge: { flex:1, textAlign:"center", padding:"14px 0", color:TEXT2, fontSize:12, fontWeight:600 },
@@ -341,7 +341,7 @@
       modalDot: { width:14, height:14, borderRadius:"50%", flexShrink:0, boxShadow:"0 0 12px currentColor" },
       modalTitle: { flex:1, margin:0, fontSize:20, fontWeight:800, color:TEXT },
       modalClose: { ...GLASS.cardSm, border:"none", color:TEXT2, fontSize:18, cursor:"pointer", width:36, height:36, borderRadius:10, display:"flex", alignItems:"center", justifyContent:"center" },
-      modalScore: { ...GLASS.inset, borderRadius:20, padding:"20px 24px", textAlign:"center", marginBottom:20, border:"1px solid rgba(167,139,250,0.15)" },
+      modalScore: { ...GLASS.inset, borderRadius:20, padding:"20px 24px", textAlign:"center", marginBottom:20, border:"1px solid rgba(0,212,255,0.15)" },
       modalScoreNum: { fontSize:72, fontWeight:900, lineHeight:1 },
       modalScoreLabel: { fontSize:11, color:TEXT2, marginTop:8, letterSpacing:"0.1em", textTransform:"uppercase" },
       modalRM: { textAlign:"center", color:TEXT2, fontSize:13, marginBottom:20 },
@@ -363,7 +363,7 @@
 
       tabRow: { display:"flex", ...GLASS.inset, borderRadius:16, padding:4, marginBottom:20, border:"1px solid rgba(255,255,255,0.06)" },
       tabBtn: { flex:1, background:"transparent", border:"none", borderRadius:12, padding:"10px 0", color:TEXT2, fontSize:11, fontWeight:600, cursor:"pointer", letterSpacing:"0.06em", textTransform:"uppercase" },
-      tabBtnActive: { background:"linear-gradient(135deg, rgba(124,58,237,0.5), rgba(79,70,229,0.5))", color:TEXT, border:"1px solid rgba(167,139,250,0.3)", boxShadow:`0 2px 12px rgba(124,58,237,0.3)` },
+      tabBtnActive: { background:"linear-gradient(135deg, rgba(0,212,255,0.18), rgba(255,77,0,0.14))", color:TEXT, border:"1px solid rgba(0,212,255,0.3)", boxShadow:`0 2px 12px rgba(0,212,255,0.2)` },
 
       muscleRow: { display:"flex", justifyContent:"space-between", alignItems:"center", padding:"12px 0", borderBottom:"1px solid rgba(255,255,255,0.06)" },
       muscleRowLeft: { display:"flex", alignItems:"center", gap:10, minWidth:140 },
@@ -379,14 +379,14 @@
       historyDate: { fontSize:10, color:TEXT2, marginBottom:3, letterSpacing:"0.04em" },
       historyEx: { fontSize:14, fontWeight:700, color:TEXT },
       historyDetail: { fontSize:12, color:TEXT2, marginTop:2 },
-      historyNotes: { fontSize:11, color:"rgba(167,139,250,0.6)", marginTop:4, fontStyle:"italic" },
+      historyNotes: { fontSize:11, color:"rgba(0,212,255,0.5)", marginTop:4, fontStyle:"italic" },
       emptyState: { textAlign:"center", padding:"48px 0", color:TEXT2, fontSize:13 },
       btnEdit: { ...GLASS.cardSm, border:"none", color:TEXT2, fontSize:11, padding:"6px 12px", cursor:"pointer", flexShrink:0, borderRadius:8 },
 
       calGrid: { display:"grid", gridTemplateColumns:"repeat(7,1fr)", gap:4, marginBottom:16 },
       calHeader: { textAlign:"center", fontSize:9, color:TEXT2, padding:"4px 0", letterSpacing:"0.06em", textTransform:"uppercase" },
-      calDay: { textAlign:"center", padding:"8px 2px", fontSize:11, color:"rgba(240,244,255,0.25)", ...GLASS.cardSm, borderRadius:8 },
-      calDayWorked: { color:ACCENT, border:"1px solid rgba(167,139,250,0.4)", boxShadow:GLOW(ACCENT) },
+      calDay: { textAlign:"center", padding:"8px 2px", fontSize:11, color:"rgba(226,232,240,0.25)", ...GLASS.cardSm, borderRadius:8 },
+      calDayWorked: { color:ACCENT, border:"1px solid rgba(0,212,255,0.4)", boxShadow:GLOW(ACCENT) },
       calDayRest: { color:ACCENT2, border:"1px solid rgba(56,189,248,0.3)" },
       calDayToday: { border:"1px solid rgba(255,255,255,0.4)", color:TEXT },
       calLegend: { display:"flex", gap:16, justifyContent:"center" },
@@ -405,7 +405,7 @@
       navActiveDot: { width:4, height:4, borderRadius:"50%", background:ACCENT, boxShadow:GLOW(ACCENT), marginTop:-2 },
 
       btnAddSet: { ...GLASS.cardSm, border:"none", color:TEXT2, fontSize:12, fontWeight:600, padding:"8px 14px", cursor:"pointer", borderRadius:8 },
-      btnDelete: { ...GLASS.cardSm, border:"1px solid rgba(255,107,138,0.3)", color:"#ff6b8a", fontSize:12, fontWeight:600, padding:"8px 14px", cursor:"pointer", borderRadius:8 },
+      btnDelete: { ...GLASS.cardSm, border:"1px solid rgba(255,77,0,0.4)", color:"#ff4d00", fontSize:12, fontWeight:600, padding:"8px 14px", cursor:"pointer", borderRadius:8 },
     };
 
     // ─── BODY MAP ─────────────────────────────────────────────────────────────
@@ -416,8 +416,8 @@
       const eh = (m) => ({ onMouseEnter:()=>setHov(m), onMouseLeave:()=>setHov(null), onTouchStart:()=>setHov(m), onClick:()=>onMuscleClick(m) });
       return (
         <svg viewBox="0 0 400 500" style={S.bodySvg} xmlns="http://www.w3.org/2000/svg">
-          <text x="100" y="492" textAnchor="middle" fill="rgba(240,244,255,0.25)" fontSize="8" fontWeight="700" letterSpacing="5">FRONT</text>
-          <text x="300" y="492" textAnchor="middle" fill="rgba(240,244,255,0.25)" fontSize="8" fontWeight="700" letterSpacing="5">BACK</text>
+          <text x="100" y="492" textAnchor="middle" fill="rgba(226,232,240,0.25)" fontSize="8" fontWeight="700" letterSpacing="5">FRONT</text>
+          <text x="300" y="492" textAnchor="middle" fill="rgba(226,232,240,0.25)" fontSize="8" fontWeight="700" letterSpacing="5">BACK</text>
           <line x1="200" y1="12" x2="200" y2="484" stroke="rgba(255,255,255,0.1)" strokeWidth="1" strokeDasharray="3,8"/>
 
           <g>
@@ -547,17 +547,17 @@
       const streakPct=Math.min((streak.current||0)/goal,1);
       const CC=(r)=>2*Math.PI*r;
       const rings=[
-        {r:54,pct:streakPct,   col:ACCENT,   glow:"rgba(167,139,250,0.5)"},
+        {r:54,pct:streakPct,   col:ACCENT,   glow:"rgba(0,212,255,0.5)"},
         {r:40,pct:consistency, col:ACCENT2,   glow:"rgba(56,189,248,0.5)"},
-        {r:26,pct:volPct,      col:"#4ade80", glow:"rgba(74,222,128,0.5)"},
+        {r:26,pct:volPct,      col:"#ff4d00", glow:"rgba(255,77,0,0.5)"},
       ];
       const rows=[
         {col:ACCENT,    label:"Streak",      sub:`${streak.current} / ${goal}-day goal`, val:`${Math.round(streakPct*100)}%`},
         {col:ACCENT2,   label:"30-Day Rate", sub:`${active30} of 30 days active`,         val:`${Math.round(consistency*100)}%`},
-        {col:"#4ade80", label:"Volume",      sub:"vs. prior 3-wk avg",                    val:`${Math.round(volPct*100)}%`},
+        {col:"#ff4d00", label:"Volume",      sub:"vs. prior 3-wk avg",                    val:`${Math.round(volPct*100)}%`},
       ];
       return (
-        <div style={{...GLASS.card, padding:"18px 16px", marginBottom:16, display:"flex", alignItems:"center", gap:16, border:"1px solid rgba(167,139,250,0.15)"}}>
+        <div style={{...GLASS.card, padding:"18px 16px", marginBottom:16, display:"flex", alignItems:"center", gap:16, border:"1px solid rgba(0,212,255,0.15)"}}>
           <div style={{position:"relative",width:128,height:128,flexShrink:0}}>
             <svg viewBox="0 0 160 160" width="128" height="128">
               <defs>
@@ -577,7 +577,6 @@
             </svg>
             <div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",pointerEvents:"none"}}>
               <div style={{fontSize:30,fontWeight:900,color:ACCENT,lineHeight:1,textShadow:GLOW(ACCENT)}}>{streak.current}</div>
-              <div style={{fontSize:8,color:TEXT2,letterSpacing:"0.08em",textTransform:"uppercase",marginTop:3}}>days</div>
             </div>
           </div>
           <div style={{flex:1,minWidth:0}}>
@@ -599,7 +598,7 @@
     // ─── MUSCLE RADAR ─────────────────────────────────────────────────────────
     const RADAR_ORDER=["chest","front_delt","side_delt","triceps","abs","rear_delt","biceps","lats","upper_back","traps","lower_back","quads","hamstrings","glutes","calves"];
     const RADAR_ABBR={chest:"CHE",front_delt:"FDL",side_delt:"SDL",triceps:"TRI",abs:"ABS",rear_delt:"RDL",biceps:"BIC",lats:"LAT",upper_back:"UBK",traps:"TRP",lower_back:"LBK",quads:"QAD",hamstrings:"HAM",glutes:"GLT",calves:"CLF"};
-    const RADAR_GCOL={chest:ACCENT,front_delt:ACCENT,side_delt:ACCENT,triceps:ACCENT,abs:ACCENT,rear_delt:ACCENT2,biceps:ACCENT2,lats:ACCENT2,upper_back:ACCENT2,traps:ACCENT2,lower_back:ACCENT2,quads:"#4ade80",hamstrings:"#4ade80",glutes:"#4ade80",calves:"#4ade80"};
+    const RADAR_GCOL={chest:ACCENT,front_delt:ACCENT,side_delt:ACCENT,triceps:ACCENT,abs:ACCENT,rear_delt:ACCENT2,biceps:ACCENT2,lats:ACCENT2,upper_back:ACCENT2,traps:ACCENT2,lower_back:ACCENT2,quads:"#ff4d00",hamstrings:"#ff4d00",glutes:"#ff4d00",calves:"#ff4d00"};
 
     function MuscleRadar({ muscleData }) {
       const cx=150,cy=150,R=100,n=RADAR_ORDER.length;
@@ -615,7 +614,7 @@
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
             <div style={{fontSize:10,color:TEXT2,letterSpacing:"0.1em",textTransform:"uppercase"}}>Muscle Balance</div>
             <div style={{display:"flex",gap:10}}>
-              {[[ACCENT,"Push"],[ACCENT2,"Pull"],["#4ade80","Legs"]].map(([c,l])=>(
+              {[[ACCENT,"Push"],[ACCENT2,"Pull"],["#ff4d00","Legs"]].map(([c,l])=>(
                 <span key={l} style={{display:"flex",alignItems:"center",gap:4,fontSize:9,color:TEXT2}}>
                   <span style={{width:7,height:7,borderRadius:"50%",background:c,boxShadow:`0 0 6px ${c}`}}/>{l}
                 </span>
@@ -722,7 +721,7 @@
           </div>
 
           <div style={S.legend}>
-            {[["#ff6b8a","Beginner"],["#ff9f4a","Novice"],["#f7d44c","Intermediate"],["#4ade80","Advanced"],["#a78bfa","Elite"]].map(([c,l])=>(
+            {[["#1c3d6e","Beginner"],["#1a7ab8","Novice"],["#00a8d4","Intermediate"],["#ff4d00","Advanced"],["#00d4ff","Elite"]].map(([c,l])=>(
               <div key={l} style={S.legendItem}>
                 <span style={{...S.legendDot,background:c,boxShadow:`0 0 6px ${c}`}}/><span style={S.legendLabel}>{l}</span>
               </div>
